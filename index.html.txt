@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="เอกสารวิชาการระดับอุดมศึกษาเรื่องลำดับขั้นทางอนุกรมวิธานและชีววิทยาเชิงระบบ (Taxonomic Hierarchy & Biological Systematics): Domain, Kingdom, Phylum, Class, Order, Family, Genus และ Species พร้อมภาพถ่ายจริงทางวิทยาศาสตร์">
+    <meta name="keywords" content="Taxonomy, Systematics, Cladistics, Domain, Kingdom, Phylum, Class, Order, Family, Genus, Species, Binomial Nomenclature, ICZN, ICN, ICNP, อนุกรมวิธาน">
+    <meta name="author" content="Department of Biological Systematics & Evolutionary Biology — Open Monograph Series">
+    <title>ลำดับขั้นทางอนุกรมวิธานและชีววิทยาเชิงระบบ (Taxonomic Hierarchy & Systematics)</title>
+
+    <!-- Google Fonts: Sarabun, IBM Plex Sans Thai, Source Serif 4, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration: Oxford Academic / Cambridge Biological Reviews Monograph Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Sarabun"', '"IBM Plex Sans Thai"', 'sans-serif'],
+                        heading: ['"IBM Plex Sans Thai"', '"Source Serif 4"', 'sans-serif'],
+                        serif: ['"Source Serif 4"', '"Sarabun"', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        paper: '#FAF9F6',
+                        card: '#FFFFFF',
+                        rule: '#D8DEE6',
+                        oxford: {
+                            950: '#081826',
+                            900: '#0F2942',
+                            800: '#173B5E',
+                            700: '#21507D',
+                            100: '#E8EFF6',
+                            50: '#F3F7FB',
+                        },
+                        botanical: {
+                            900: '#113329',
+                            800: '#1B4D3E',
+                            700: '#266955',
+                            100: '#E6F2EE',
+                            50: '#F2F8F6',
+                        },
+                        crimson: {
+                            800: '#6E1D29',
+                            700: '#8B2635',
+                            600: '#A63243',
+                            100: '#F9EBED',
+                            50: '#FDF5F6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #1A2332;
+            font-family: 'Sarabun', 'IBM Plex Sans Thai', sans-serif;
+            line-height: 1.85;
+            font-feature-settings: "kern" 1, "liga" 1;
+        }
+        .latin-binomial {
+            font-family: 'Source Serif 4', serif;
+            font-style: italic;
+        }
+        .latin-taxon {
+            font-family: 'Source Serif 4', serif;
+        }
+        .academic-caption {
+            font-size: 0.8125rem;
+            line-height: 1.55;
+            color: #334155;
+        }
+        .specimen-img {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .specimen-card:hover .specimen-img {
+            transform: scale(1.03);
+        }
+        .rank-row {
+            transition: all 0.2s ease;
+        }
+        .rank-row.active {
+            background-color: #E8EFF6;
+            border-color: #0F2942;
+            border-left-width: 4px;
+        }
+        /* Print Stylesheet for University Lecture Handout / PDF Export */
+        @media print {
+            header, .no-print, #quiz-section, #dichotomous-section, #figure-modal {
+                display: none !important;
+            }
+            body {
+                background-color: #FFFFFF !important;
+                color: #000000 !important;
+                font-size: 11pt;
+            }
+            section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .shadow-sm, .shadow-md, .shadow-lg {
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-oxford-900 selection:text-white">
+
+    <!-- =====================================================================
+         TOP ACADEMIC MONOGRAPH BAR (STICKY NAVIGATION)
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-oxford-950/95 backdrop-blur-md text-white border-b border-oxford-800 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14">
+                <!-- Journal / Monograph Identifier -->
+                <a href="#top" class="flex items-center space-x-3">
+                    <span class="px-2 py-0.5 rounded bg-crimson-700 text-white font-mono text-xs font-semibold tracking-wider">MONOGRAPH</span>
+                    <div class="leading-tight">
+                        <span class="font-serif font-bold text-sm sm:text-base tracking-wide text-white">SYSTEMATICS &amp; TAXONOMY</span>
+                        <span class="hidden sm:inline text-xs text-slate-300 ml-2 border-l border-slate-600 pl-2">อนุกรมวิธานและชีววิทยาเชิงระบบ</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Academic Section Navigation -->
+                <nav class="hidden lg:flex items-center space-x-5 text-xs font-heading font-medium text-slate-200">
+                    <a href="#sec-cladistics" class="hover:text-white transition">1. แคลดิสติกส์</a>
+                    <a href="#sec-domains" class="hover:text-white transition">2. ระบบ 3 โดเมน</a>
+                    <a href="#sec-8ranks" class="hover:text-white transition">3. 8 ลำดับขั้น &amp; รหัสสากล</a>
+                    <a href="#sec-specimen-lab" class="hover:text-white transition">4. ปฏิบัติการภาพถ่ายจริง</a>
+                    <a href="#sec-nomenclature" class="hover:text-white transition">5. ทวินาม &amp; สปีชีส์</a>
+                    <a href="#sec-gallery" class="hover:text-white transition">6. คลังตัวอย่าง</a>
+                    <a href="#dichotomous-section" class="hover:text-white transition">7. รูปวิธาน</a>
+                    <a href="#quiz-section" class="px-2.5 py-1 rounded bg-botanical-800 hover:bg-botanical-700 text-white transition">8. ประเมินผล</a>
+                </nav>
+
+                <!-- Print & Mobile Menu Actions -->
+                <div class="flex items-center space-x-2">
+                    <button onclick="window.print()" title="พิมพ์เอกสารประกอบการสอน / บันทึกเป็น PDF" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-slate-600 hover:bg-oxford-800 text-xs text-slate-200 transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                        <span>พิมพ์ / PDF</span>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="เปิดสารบัญ" class="lg:hidden p-1.5 rounded text-slate-200 hover:bg-oxford-800">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Collapsible Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-oxford-900 border-t border-oxford-800 px-4 py-3 space-y-1.5 text-xs font-heading">
+            <a href="#sec-cladistics" class="block py-1.5 px-2 rounded hover:bg-oxford-800">บทที่ 1: รากฐานซิสเตมาติกส์และแคลดิสติกส์</a>
+            <a href="#sec-domains" class="block py-1.5 px-2 rounded hover:bg-oxford-800">บทที่ 2: ระบบสามโดเมนและวิวัฒนาการระดับโมเลกุล</a>
+            <a href="#sec-8ranks" class="block py-1.5 px-2 rounded hover:bg-oxford-800">บทที่ 3: การวิเคราะห์ทั้ง 8 ลำดับขั้นและรหัสคำลงท้ายสากล</a>
+            <a href="#sec-specimen-lab" class="block py-1.5 px-2 rounded hover:bg-oxford-800">บทที่ 4: ห้องปฏิบัติการจำแนกสิ่งมีชีวิตด้วยภาพถ่ายจริง</a>
+            <a href="#sec-nomenclature" class="block py-1.5 px-2 rounded hover:bg-oxford-800">บทที่ 5: กฎการตั้งชื่อทวินามและแนวคิดเรื่องสปีชีส์</a>
+            <a href="#sec-gallery" class="block py-1.5 px-2 rounded hover:bg-oxford-800">บทที่ 6: คลังภาพตัวอย่างสิ่งมีชีวิตข้ามอาณาจักร</a>
+            <a href="#dichotomous-section" class="block py-1.5 px-2 rounded hover:bg-oxford-800">บทที่ 7: รูปวิธานแบบไบนารี (Dichotomous Key)</a>
+            <a href="#quiz-section" class="block py-1.5 px-2 rounded bg-botanical-800 font-semibold">บทที่ 8: แบบทดสอบวัดผลระดับอุดมศึกษา</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         MONOGRAPH HEADER & SCHOLARLY ABSTRACT
+         ===================================================================== -->
+    <div id="top" class="bg-card border-b border-rule">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <!-- Top Metadata Classification Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-rule text-xs font-mono text-slate-600">
+                <div>
+                    <span class="font-semibold text-oxford-900">BIOLOGICAL SYSTEMATICS &amp; TAXONOMY</span> • OPEN EDUCATIONAL MONOGRAPH
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-2 py-0.5 rounded bg-oxford-50 border border-rule text-oxford-900">ICZN (1999)</span>
+                    <span class="px-2 py-0.5 rounded bg-botanical-50 border border-rule text-botanical-900">ICN (2018)</span>
+                    <span class="px-2 py-0.5 rounded bg-crimson-50 border border-rule text-crimson-800">ICNP (2022)</span>
+                </div>
+            </div>
+
+            <!-- Main Academic Title -->
+            <div class="max-w-4xl">
+                <p class="font-heading text-xs sm:text-sm font-semibold uppercase tracking-widest text-crimson-700 mb-2">
+                    เอกสารคำสอนเชิงวิชาการ • ชีววิทยาวิวัฒนาการและอนุกรมวิธานสากล
+                </p>
+                <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-oxford-950 leading-tight">
+                    ลำดับขั้นทางอนุกรมวิธานและหลักการจัดจำแนกสิ่งมีชีวิตเชิงวิวัฒนาการ
+                </h1>
+                <p class="font-serif italic text-lg sm:text-2xl text-slate-600 mt-2">
+                    The Taxonomic Hierarchy, Molecular Phylogenetics, and International Codes of Biological Nomenclature: From Domain to Species
+                </p>
+            </div>
+
+            <!-- Scholarly Abstract & Historical Portrait Figure 1 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 pt-8 border-t border-rule items-start">
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="bg-paper border border-rule rounded-lg p-5 sm:p-6">
+                        <h2 class="font-heading text-xs font-bold uppercase tracking-widest text-oxford-900 mb-2">
+                            บทคัดย่อทางวิชาการ (Abstract)
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-800 text-justify leading-relaxed">
+                            การจัดจำแนกความหลากหลายทางชีวภาพของสิ่งมีชีวิตบนโลกอาศัยโครงสร้างลำดับขั้นซ้อนกัน (Nested Hierarchy) ที่วางรากฐานโดย <strong>Carolus Linnaeus (1758)</strong> และได้รับการปฏิรูปด้วยข้อมูลวิวัฒนาการระดับโมเลกุลของ <strong>Carl R. Woese และคณะ (1990)</strong> เอกสารวิชาการฉบับนี้อธิบายหลักการจำแนกเชิงสายวิวัฒนาการ (Cladistics) ความแตกต่างทางชีวเคมีและโครงสร้างจุลภาคของระบบ <strong>3 โดเมน</strong> (<span class="latin-taxon">Bacteria</span>, <span class="latin-taxon">Archaea</span>, <span class="latin-taxon">Eukarya</span>) เกณฑ์วินิจฉัยเชิงลึกทั้ง <strong>8 ลำดับขั้นบังคับ</strong> ได้แก่ <span class="latin-taxon">Domain, Kingdom, Phylum (Division), Class, Order, Family, Genus</span> และ <span class="latin-taxon">Species</span> รวมถึงกฎคำลงท้ายมาตรฐานและระบบการตั้งชื่อทวินาม (Binomial Nomenclature) ภายใต้ประมวลกฎสากล <span class="font-mono text-xs">ICZN</span>, <span class="font-mono text-xs">ICN</span> และ <span class="font-mono text-xs">ICNP</span>
+                        </p>
+                        <div class="mt-4 pt-3 border-t border-rule text-xs text-slate-600">
+                            <strong class="text-oxford-900">คำสำคัญ (Keywords):</strong> อนุกรมวิธาน (Taxonomy), ชีววิทยาเชิงระบบ (Systematics), กลุ่มชาติพันธุ์เดียว (Monophyly), <span class="font-mono">16S/18S rRNA</span>, การตั้งชื่อทวินาม (Binomial Nomenclature), แนวคิดเรื่องสปีชีส์ (Species Concepts)
+                        </div>
+                    </div>
+
+                    <!-- 8 Obligate Ranks Overview Strip -->
+                    <div class="bg-oxford-950 text-white rounded-lg p-4 sm:p-5">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="font-mono text-xs uppercase tracking-wider text-slate-300">Obligate Taxonomic Ranks (ลำดับขั้นบังคับมาตรฐาน 8 ระดับ)</span>
+                            <span class="font-mono text-[11px] text-amber-300">Inclusivity ↓ | Synapomorphy ↑</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 text-center text-xs">
+                            <a href="#sec-8ranks" class="p-2 rounded bg-oxford-900 hover:bg-oxford-800 border border-oxford-700 transition">
+                                <span class="block font-mono text-[10px] text-slate-400">Rank I</span>
+                                <strong class="font-serif text-sm">Domain</strong>
+                                <span class="block text-[11px] text-slate-300">โดเมน</span>
+                            </a>
+                            <a href="#sec-8ranks" class="p-2 rounded bg-oxford-900 hover:bg-oxford-800 border border-oxford-700 transition">
+                                <span class="block font-mono text-[10px] text-slate-400">Rank II</span>
+                                <strong class="font-serif text-sm">Kingdom</strong>
+                                <span class="block text-[11px] text-slate-300">อาณาจักร</span>
+                            </a>
+                            <a href="#sec-8ranks" class="p-2 rounded bg-oxford-900 hover:bg-oxford-800 border border-oxford-700 transition">
+                                <span class="block font-mono text-[10px] text-slate-400">Rank III</span>
+                                <strong class="font-serif text-sm">Phylum</strong>
+                                <span class="block text-[11px] text-slate-300">ไฟลัม/ดิวิชัน</span>
+                            </a>
+                            <a href="#sec-8ranks" class="p-2 rounded bg-oxford-900 hover:bg-oxford-800 border border-oxford-700 transition">
+                                <span class="block font-mono text-[10px] text-slate-400">Rank IV</span>
+                                <strong class="font-serif text-sm">Class</strong>
+                                <span class="block text-[11px] text-slate-300">ชั้น (คลาส)</span>
+                            </a>
+                            <a href="#sec-8ranks" class="p-2 rounded bg-oxford-900 hover:bg-oxford-800 border border-oxford-700 transition">
+                                <span class="block font-mono text-[10px] text-slate-400">Rank V</span>
+                                <strong class="font-serif text-sm">Order</strong>
+                                <span class="block text-[11px] text-slate-300">อันดับ</span>
+                            </a>
+                            <a href="#sec-8ranks" class="p-2 rounded bg-botanical-900 hover:bg-botanical-800 border border-botanical-700 transition">
+                                <span class="block font-mono text-[10px] text-emerald-300">Rank VI</span>
+                                <strong class="font-serif text-sm">Family</strong>
+                                <span class="block text-[11px] text-emerald-100">วงศ์</span>
+                            </a>
+                            <a href="#sec-8ranks" class="p-2 rounded bg-oxford-900 hover:bg-oxford-800 border border-oxford-700 transition">
+                                <span class="block font-mono text-[10px] text-slate-400">Rank VII</span>
+                                <strong class="font-serif italic text-sm">Genus</strong>
+                                <span class="block text-[11px] text-slate-300">สกุล</span>
+                            </a>
+                            <a href="#sec-8ranks" class="p-2 rounded bg-crimson-800 hover:bg-crimson-700 border border-crimson-600 transition">
+                                <span class="block font-mono text-[10px] text-rose-200">Rank VIII</span>
+                                <strong class="font-serif italic text-sm">Species</strong>
+                                <span class="block text-[11px] text-rose-100">ชนิด</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Figure 1: Real Historical Portrait of Carl Linnaeus -->
+                <figure class="lg:col-span-4 bg-paper border border-rule rounded-lg p-3.5">
+                    <div class="relative overflow-hidden rounded border border-rule bg-slate-200 aspect-[4/3] cursor-zoom-in group" onclick="openFigureModal('fig-linnaeus')">
+                        <img id="img-linnaeus"
+                             data-wiki="Carl_Linnaeus"
+                             src="https://commons.wikimedia.org/wiki/Special:FilePath/Carl_von_Linn%C3%A9.jpg?width=640"
+                             alt="ภาพวาดสีน้ำมันของ Carolus Linnaeus (1707–1778) บิดาแห่งอนุกรมวิธานสมัยใหม่"
+                             class="w-full h-full object-cover object-top specimen-img"
+                             loading="eager">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-oxford-950/80 text-white font-mono text-[10px] opacity-90 group-hover:bg-crimson-700 transition">
+                            คลิกขยายภาพ 🔍
+                        </span>
+                    </div>
+                    <figcaption class="academic-caption mt-2.5">
+                        <strong class="text-oxford-950 font-heading">Figure 1.</strong> <strong>Carolus Linnaeus</strong> (Carl von Linné, 1707–1778) นักพฤกษศาสตร์และสัตววิทยาชาวสวีเดน ผู้ประพันธ์ตำรา <span class="latin-binomial">Systema Naturae</span> (ฉบับพิมพ์ครั้งที่ 10, ค.ศ. 1758) ซึ่งถือเป็นจุดเริ่มต้นอย่างเป็นทางการของระบบการตั้งชื่อสัตว์แบบทวินาม (<span class="font-mono text-xs">ICZN Art. 3</span>) <span class="text-slate-500 text-xs block mt-0.5">ที่มาภาพ: Alexander Roslin (1775) / Wikimedia Commons (Public Domain)</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MAIN ACADEMIC MONOGRAPH BODY
+         ===================================================================== -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+        <!-- =================================================================
+             SECTION 1: SYSTEMATICS & CLADISTICS (รากฐานซิสเตมาติกส์และแคลดิสติกส์)
+             ================================================================= -->
+        <section id="sec-cladistics" class="scroll-mt-20 space-y-6">
+            <div class="border-b-2 border-oxford-900 pb-3">
+                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-crimson-700">Section 01 • Theoretical Foundations</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-oxford-950 mt-1">
+                    รากฐานชีววิทยาเชิงระบบ แคลดิสติกส์ และหลักการจัดกลุ่มทางวิวัฒนาการ
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 space-y-4 text-slate-800 text-justify">
+                    <p>
+                        <strong>ชีววิทยาเชิงระบบ (Systematics)</strong> เป็นศาสตร์ที่บูรณาการข้อมูลด้านสัณฐานวิทยา (Morphology) กายวิภาคเปรียบเทียบ คัพภวิทยา และพันธุศาสตร์ระดับโมเลกุล เพื่อสืบค้นประวัติศาสตร์สายวิวัฒนาการ (Phylogeny) ของสิ่งมีชีวิต โดยมี <strong>อนุกรมวิธาน (Taxonomy)</strong> เป็นกลไกปฏิบัติการที่ประกอบด้วย 3 องค์ประกอบหลัก ได้แก่ (1) <strong>การจำแนกหมวดหมู่ (Classification)</strong> (2) <strong>การระบุชนิด (Identification)</strong> และ (3) <strong>การตั้งชื่อตามกฎเกณฑ์ (Nomenclature)</strong>
+                    </p>
+                    <p>
+                        นับตั้งแต่ <strong>Willi Hennig (1966)</strong> เสนอแนวคิด <em>Phylogenetic Systematics (Cladistics)</em> นักชีววิทยาสมัยใหม่กำหนดว่า <strong>แท็กซอน (Taxon)</strong> ที่ถูกต้องตามหลักวิวัฒนาการต้องเป็น <strong>กลุ่มชาติพันธุ์เดียว (Monophyletic group หรือ Clade)</strong> เท่านั้น โดยอาศัยการวิเคราะห์ <strong>ลักษณะร่วมสืบสายพันธุ์ (Synapomorphies)</strong> เพื่อแยกแยะออกจากความคล้ายคลึงผิวเผินที่เกิดจากวิวัฒนาการเบนเข้า (Convergent evolution / Homoplasy)
+                    </p>
+
+                    <!-- Three Types of Taxonomic Groupings -->
+                    <div class="space-y-3 pt-2">
+                        <div class="bg-card border-l-4 border-botanical-800 border-y border-r border-rule rounded-r-lg p-4">
+                            <h3 class="font-heading font-bold text-botanical-900 text-base">
+                                1. Monophyletic Group / Clade (กลุ่มชาติพันธุ์เดียว — ถูกต้องตามหลักแคลดิสติกส์)
+                            </h3>
+                            <p class="text-sm text-slate-700 mt-1">
+                                ประกอบด้วย <strong>บรรพบุรุษร่วมล่าสุด (Most Recent Common Ancestor; MRCA)</strong> และ <strong>ลูกหลานทั้งหมด (All descendants)</strong> ของบรรพบุรุษนั้น เช่น <span class="latin-taxon font-semibold">Class Mammalia</span> หรือกลุ่ม <span class="latin-taxon font-semibold">Amniota</span> (สัตว์เลื้อยคลาน นก และสัตว์เลี้ยงลูกด้วยน้ำนมรวมกัน)
+                            </p>
+                        </div>
+
+                        <div class="bg-card border-l-4 border-amber-600 border-y border-r border-rule rounded-r-lg p-4">
+                            <h3 class="font-heading font-bold text-amber-900 text-base">
+                                2. Paraphyletic Group (กลุ่มชาติพันธุ์ร่วมไม่สมบูรณ์)
+                            </h3>
+                            <p class="text-sm text-slate-700 mt-1">
+                                ประกอบด้วยบรรพบุรุษร่วมล่าสุด แต่ <strong>ตัดลูกหลานบางสายวิวัฒนาการออกไป</strong> เนื่องจากกลุ่มนั้นมีวิวัฒนาการเปลี่ยนแปลงรูปร่างไปมาก เช่น <span class="latin-taxon font-semibold">Class Reptilia</span> แบบดั้งเดิมที่ไม่นับรวมนก (<span class="latin-taxon">Aves</span>) ทั้งที่นกมีบรรพบุรุษร่วมกับจระเข้และไดโนเสาร์เทอโรพอด หรือ <span class="latin-taxon font-semibold">Kingdom Protista</span> แบบดั้งเดิมที่ตัดพืช สัตว์ และเห็ดราออกไป
+                            </p>
+                        </div>
+
+                        <div class="bg-card border-l-4 border-crimson-700 border-y border-r border-rule rounded-r-lg p-4">
+                            <h3 class="font-heading font-bold text-crimson-800 text-base">
+                                3. Polyphyletic Group (กลุ่มหลายชาติพันธุ์ — ไม่เป็นที่ยอมรับทางอนุกรมวิธาน)
+                            </h3>
+                            <p class="text-sm text-slate-700 mt-1">
+                                การรวมสิ่งมีชีวิตจากคนละสายบรรพบุรุษเข้าด้วยกัน โดย <strong>ไม่รวมบรรพบุรุษร่วมล่าสุด</strong> มักเกิดจากการยึดลักษณะที่คล้ายกันจากวิวัฒนาการเบนเข้า เช่น การรวมค้างคาว (สัตว์เลี้ยงลูกด้วยน้ำนม) กับนกเข้าด้วยกันเพียงเพราะมีปีกบินได้
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Figure 2: Real Comparative Cladistic Specimen (Archaeopteryx / Avian-Reptilian Transition) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <figure class="bg-card border border-rule rounded-lg p-4 shadow-sm">
+                        <div class="relative overflow-hidden rounded border border-rule bg-slate-900 aspect-[4/3] cursor-zoom-in group" onclick="openFigureModal('fig-archaeopteryx')">
+                            <img id="img-archaeopteryx"
+                                 data-wiki="Archaeopteryx"
+                                 src="https://commons.wikimedia.org/wiki/Special:FilePath/Archaeopteryx_lithographica_(Berlin_specimen).jpg?width=800"
+                                 alt="ซากดึกดำบรรพ์ Archaeopteryx lithographica ตัวอย่างเบอร์ลิน แสดงลักษณะร่วมระหว่างไดโนเสาร์เทอโรพอดและนก"
+                                 class="w-full h-full object-cover specimen-img"
+                                 loading="lazy">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-oxford-950/85 text-white font-mono text-[10px] group-hover:bg-crimson-700 transition">
+                                ขยายภาพซากดึกดำบรรพ์ 🔍
+                            </span>
+                        </div>
+                        <figcaption class="academic-caption mt-3">
+                            <strong class="text-oxford-950 font-heading">Figure 2.</strong> ซากดึกดำบรรพ์ต้นแบบ <span class="latin-binomial font-semibold">Archaeopteryx lithographica</span> von Meyer, 1861 (ตัวอย่างเบอร์ลิน; <span class="font-mono text-xs">MB.Av.101</span>) จากชั้นหินปูนยุคจูแรสซิกตอนปลาย หลักฐานสำคัญที่เชื่อมโยงสายวิวัฒนาการระหว่างไดโนเสาร์เทอโรพอดกับนก (<span class="latin-taxon">Aves</span>) พิสูจน์ว่า <span class="latin-taxon">Reptilia</span> แบบดั้งเดิมเป็นกลุ่ม <em>Paraphyletic</em> <span class="text-slate-500 text-xs block mt-0.5">ที่มาภาพ: H. Raab / Wikimedia Commons (CC BY-SA 3.0)</span>
+                        </figcaption>
+                    </figure>
+
+                    <div class="bg-oxford-50 border border-rule rounded-lg p-4 text-xs sm:text-sm text-slate-700">
+                        <h4 class="font-heading font-bold text-oxford-950 mb-1.5">การปรับโครงสร้าง Kingdom Protista ในยุคจีโนมิกส์</h4>
+                        <p class="leading-relaxed">
+                            ปัจจุบันนักอนุกรมวิธานระดับโมเลกุลพบว่าอาณาจักร <span class="latin-taxon">Protista</span> เป็นกลุ่ม <em>Paraphyletic</em> จึงจำแนกยูแคริโอตออกเป็นมหาอาณาจักร (Supergroups) ตามสายวิวัฒนาการแท้จริง ได้แก่ <strong>Amorphea</strong> (รวมสัตว์ เห็ดรา อะมีบา), <strong>Archaeplastida</strong> (สาหร่ายแดง สาหร่ายเขียว และพืชบก), <strong>SAR Clade</strong> (Stramenopiles, Alveolates, Rhizaria) และ <strong>Excavata</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 2: THREE-DOMAIN SYSTEM & BIOCHEMICAL MATRIX
+             ================================================================= -->
+        <section id="sec-domains" class="scroll-mt-20 space-y-6">
+            <div class="border-b-2 border-oxford-900 pb-3">
+                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-crimson-700">Section 02 • Molecular Systematics &amp; Ultrastructure</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-oxford-950 mt-1">
+                    ระบบสามโดเมน (Three-Domain System) และหลักฐานชีววิทยาระดับโมเลกุล
+                </h2>
+            </div>
+
+            <p class="text-slate-800 text-justify">
+                ในปี ค.ศ. 1977 <strong>Carl R. Woese และ George E. Fox</strong> ได้ค้นพบว่าจุลินทรีย์โพรแคริโอตกลุ่มสร้างมีเทน (Methanogens) มีลำดับโอลิโกนิวคลีโอไทด์ในยีน <strong>16S ribosomal RNA (16S rRNA)</strong> แตกต่างจากแบคทีเรียทั่วไปอย่างสิ้นเชิง นำไปสู่การเสนอระบบการจัดจำแนกระดับสูงสุดเหนืออาณาจักรที่เรียกว่า <strong>Domain</strong> ในปี ค.ศ. 1990 (<span class="font-mono text-xs">Woese, Kandler, &amp; Wheelis, 1990</span>) โดยแบ่งสิ่งมีชีวิตทั้งหมดออกจากบรรพบุรุษร่วมสากล (<strong>LUCA</strong>: Last Universal Common Ancestor) ออกเป็น 3 โดเมน ได้แก่ <strong>Bacteria</strong>, <strong>Archaea</strong> และ <strong>Eukarya</strong>
+            </p>
+
+            <!-- Figure 3: Real Micrographs & Photographs of the Three Domains -->
+            <div class="bg-card border border-rule rounded-lg p-5 sm:p-6 shadow-sm">
+                <h3 class="font-heading font-bold text-oxford-950 text-base mb-4">
+                    ตัวแทนสิ่งมีชีวิตจริงจากทั้ง 3 โดเมนของชีวิต (Representative Organisms of the Three Domains)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Domain Bacteria Real SEM -->
+                    <figure class="bg-paper border border-rule rounded-lg p-3 flex flex-col justify-between">
+                        <div>
+                            <div class="relative overflow-hidden rounded border border-rule bg-slate-900 aspect-[4/3] cursor-zoom-in group" onclick="openFigureModal('fig-domain-bacteria')">
+                                <img id="img-domain-bacteria"
+                                     data-wiki="Escherichia_coli"
+                                     src="https://commons.wikimedia.org/wiki/Special:FilePath/EscherichiaColi_NIAID.jpg?width=640"
+                                     alt="ภาพถ่ายจากกล้องจุลทรรศน์อิเล็กตรอนแบบส่องกราด (SEM) ของแบคทีเรีย Escherichia coli"
+                                     class="w-full h-full object-cover specimen-img"
+                                     loading="lazy">
+                                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-oxford-950/85 text-white font-mono text-[10px]">DOMAIN BACTERIA</span>
+                            </div>
+                            <figcaption class="academic-caption mt-2.5">
+                                <strong class="text-oxford-950">Figure 3A.</strong> <span class="latin-binomial font-semibold">Escherichia coli</span> (Migula, 1895) ภาพถ่ายจากกล้องจุลทรรศน์อิเล็กตรอนแบบส่องกราด (SEM) แสดงเซลล์โพรแคริโอตรูปแท่ง ผนังเซลล์มีชั้น <em>Peptidoglycan</em> และลิพิดเยื่อหุ้มเซลล์แบบพันธะเอสเทอร์
+                            </figcaption>
+                        </div>
+                        <span class="text-[11px] text-slate-500 mt-2 block">ที่มาภาพ: Eric Erbe / USDA ARS (Public Domain)</span>
+                    </figure>
+
+                    <!-- Domain Archaea Real Micrograph -->
+                    <figure class="bg-paper border border-rule rounded-lg p-3 flex flex-col justify-between">
+                        <div>
+                            <div class="relative overflow-hidden rounded border border-rule bg-slate-900 aspect-[4/3] cursor-zoom-in group" onclick="openFigureModal('fig-domain-archaea')">
+                                <img id="img-domain-archaea"
+                                     data-wiki="Halobacterium"
+                                     src="https://commons.wikimedia.org/wiki/Special:FilePath/Halobacteria.jpg?width=640"
+                                     alt="ภาพถ่ายจุลทรรศน์ของอาร์เคียสกุล Halobacterium sp. strain NRC-1"
+                                     class="w-full h-full object-cover specimen-img"
+                                     loading="lazy">
+                                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-botanical-900/90 text-white font-mono text-[10px]">DOMAIN ARCHAEA</span>
+                            </div>
+                            <figcaption class="academic-caption mt-2.5">
+                                <strong class="text-oxford-950">Figure 3B.</strong> <span class="latin-binomial font-semibold">Halobacterium</span> sp. strain NRC-1 อาร์เคียชอบความเค็มจัด (Extreme halophile) ไม่มี Peptidoglycan เยื่อหุ้มเซลล์เป็นสายไอโซพรีนอยด์แตกกิ่งเชื่อมด้วยพันธะอีเทอร์ (Ether linkage)
+                            </figcaption>
+                        </div>
+                        <span class="text-[11px] text-slate-500 mt-2 block">ที่มาภาพ: NASA / Wikimedia Commons (Public Domain)</span>
+                    </figure>
+
+                    <!-- Domain Eukarya Real Specimen -->
+                    <figure class="bg-paper border border-rule rounded-lg p-3 flex flex-col justify-between">
+                        <div>
+                            <div class="relative overflow-hidden rounded border border-rule bg-slate-900 aspect-[4/3] cursor-zoom-in group" onclick="openFigureModal('fig-domain-eukarya')">
+                                <img id="img-domain-eukarya"
+                                     data-wiki="Amanita_muscaria"
+                                     src="https://commons.wikimedia.org/wiki/Special:FilePath/Amanita_muscaria_3_vliegenzwammen_op_rij.jpg?width=640"
+                                     alt="ภาพถ่ายภาคสนามของเห็ด Amanita muscaria ตัวแทนของ Domain Eukarya"
+                                     class="w-full h-full object-cover specimen-img"
+                                     loading="lazy">
+                                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-crimson-800/90 text-white font-mono text-[10px]">DOMAIN EUKARYA</span>
+                            </div>
+                            <figcaption class="academic-caption mt-2.5">
+                                <strong class="text-oxford-950">Figure 3C.</strong> <span class="latin-binomial font-semibold">Amanita muscaria</span> (L.) Lam. ตัวแทนของ Domain Eukarya (Kingdom Fungi) เซลล์มีเยื่อหุ้มนิวเคลียสแท้จริง ไมโทคอนเดรีย ไรโบโซม <span class="font-mono">80S</span> และผนังเซลล์สารไคทิน
+                            </figcaption>
+                        </div>
+                        <span class="text-[11px] text-slate-500 mt-2 block">ที่มาภาพ: Onderwijsgek / Wikimedia Commons (CC BY-SA 3.0)</span>
+                    </figure>
+                </div>
+            </div>
+
+            <!-- Table 1: Rigorous Biochemical & Ultrastructural Matrix Across the 3 Domains -->
+            <div class="bg-card border border-rule rounded-lg overflow-hidden shadow-sm">
+                <div class="px-5 py-3.5 bg-oxford-50 border-b border-rule">
+                    <h3 class="font-heading font-bold text-oxford-950 text-sm sm:text-base">
+                        Table 1. การเปรียบเทียบลักษณะทางชีวเคมี พันธุศาสตร์ระดับโมเลกุล และโครงสร้างจุลภาคของทั้ง 3 โดเมน
+                    </h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-oxford-900 text-white font-heading">
+                                <th class="py-3 px-4 border-r border-oxford-700 w-1/4">เกณฑ์วินิจฉัย (Diagnostic Character)</th>
+                                <th class="py-3 px-4 border-r border-oxford-700 w-1/4">Domain Bacteria</th>
+                                <th class="py-3 px-4 border-r border-oxford-700 w-1/4">Domain Archaea</th>
+                                <th class="py-3 px-4 w-1/4">Domain Eukarya</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-rule text-slate-800">
+                            <tr class="hover:bg-paper">
+                                <td class="py-2.5 px-4 font-semibold bg-paper">เยื่อหุ้มนิวเคลียสและออร์แกเนลล์</td>
+                                <td class="py-2.5 px-4">ไม่มี (Prokaryotic; บริเวณ Nucleoid)</td>
+                                <td class="py-2.5 px-4">ไม่มี (Prokaryotic; บริเวณ Nucleoid)</td>
+                                <td class="py-2.5 px-4 font-semibold text-botanical-900">มีเยื่อหุ้มนิวเคลียส 2 ชั้นและออร์แกเนลล์</td>
+                            </tr>
+                            <tr class="hover:bg-paper">
+                                <td class="py-2.5 px-4 font-semibold bg-paper">องค์ประกอบหลักของผนังเซลล์</td>
+                                <td class="py-2.5 px-4 font-semibold text-oxford-900">Peptidoglycan (Murein)</td>
+                                <td class="py-2.5 px-4">ไม่มี Peptidoglycan (ใช้ Pseudopeptidoglycan หรือ S-layer)</td>
+                                <td class="py-2.5 px-4">Cellulose (พืช), Chitin (เห็ดรา), ไม่มีในสัตว์</td>
+                            </tr>
+                            <tr class="hover:bg-paper">
+                                <td class="py-2.5 px-4 font-semibold bg-paper">ลิพิดในเยื่อหุ้มเซลล์ (Membrane Lipids)</td>
+                                <td class="py-2.5 px-4">กรดไขมันสายตรงเชื่อมด้วยพันธะ <strong>Ester</strong></td>
+                                <td class="py-2.5 px-4 font-semibold text-crimson-800">สายไฮโดรคาร์บอนแตกกิ่ง (Isoprenoids) เชื่อมด้วยพันธะ <strong>Ether</strong></td>
+                                <td class="py-2.5 px-4">กรดไขมันสายตรงเชื่อมด้วยพันธะ <strong>Ester</strong></td>
+                            </tr>
+                            <tr class="hover:bg-paper">
+                                <td class="py-2.5 px-4 font-semibold bg-paper">เอนไซม์ RNA Polymerase</td>
+                                <td class="py-2.5 px-4">ชนิดเดียว โครงสร้างเรียบง่าย (4 หน่วยย่อย)</td>
+                                <td class="py-2.5 px-4 font-semibold text-botanical-900">หลายชนิด โครงสร้างซับซ้อน (8–12 หน่วยย่อย คล้าย Eukarya)</td>
+                                <td class="py-2.5 px-4 font-semibold text-botanical-900">3 ชนิดหลัก (Pol I, II, III; 12–14 หน่วยย่อย)</td>
+                            </tr>
+                            <tr class="hover:bg-paper">
+                                <td class="py-2.5 px-4 font-semibold bg-paper">กรดอะมิโนตัวเริ่มต้น (Initiator tRNA)</td>
+                                <td class="py-2.5 px-4 font-mono text-xs">Formylmethionine (fMet)</td>
+                                <td class="py-2.5 px-4 font-mono text-xs font-semibold text-botanical-900">Methionine (Met)</td>
+                                <td class="py-2.5 px-4 font-mono text-xs font-semibold text-botanical-900">Methionine (Met)</td>
+                            </tr>
+                            <tr class="hover:bg-paper">
+                                <td class="py-2.5 px-4 font-semibold bg-paper">โปรตีนฮิสโตน (Histones) พันรอบ DNA</td>
+                                <td class="py-2.5 px-4">ไม่มี (ใช้โปรตีนกลุ่ม HU แทน)</td>
+                                <td class="py-2.5 px-4 font-semibold text-botanical-900">พบในหลายไฟลัม (เช่น Euryarchaeota)</td>
+                                <td class="py-2.5 px-4 font-semibold text-botanical-900">มีครบถ้วน (สร้างโครงสร้าง Nucleosome)</td>
+                            </tr>
+                            <tr class="hover:bg-paper">
+                                <td class="py-2.5 px-4 font-semibold bg-paper">ขนาดไรโบโซม (Sedimentation)</td>
+                                <td class="py-2.5 px-4 font-mono text-xs">70S (หน่วยย่อย 50S + 30S)</td>
+                                <td class="py-2.5 px-4 font-mono text-xs">70S (แต่โครงสร้างโปรตีนคล้าย 80S)</td>
+                                <td class="py-2.5 px-4 font-mono text-xs font-semibold">80S (ไซโทพลาสซึม) / 70S (ในออร์แกเนลล์)</td>
+                            </tr>
+                            <tr class="hover:bg-paper">
+                                <td class="py-2.5 px-4 font-semibold bg-paper">การยับยั้งโดย Streptomycin / Chloramphenicol</td>
+                                <td class="py-2.5 px-4">ยับยั้งการเจริญเติบโตได้</td>
+                                <td class="py-2.5 px-4">ไม่ยับยั้งการเจริญเติบโต</td>
+                                <td class="py-2.5 px-4">ไม่ยับยั้งไรโบโซม 80S ในไซโทพลาสซึม</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 3: ALL 8 TAXONOMIC RANKS & NOMENCLATURE SUFFIXES
+             ================================================================= -->
+        <section id="sec-8ranks" class="scroll-mt-20 space-y-6">
+            <div class="border-b-2 border-oxford-900 pb-3">
+                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-crimson-700">Section 03 • Hierarchical Architecture</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-oxford-950 mt-1">
+                    การวิเคราะห์เชิงลึกทั้ง 8 ลำดับขั้นทางอนุกรมวิธาน (Domain ถึง Species)
+                </h2>
+            </div>
+
+            <!-- Interactive 8-Rank Scholarly Inspector -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-card border border-rule rounded-lg p-5 sm:p-6 shadow-sm">
+                <!-- Left Selector Column -->
+                <div class="lg:col-span-5 space-y-1.5" id="rank-selector-list">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- Right Detailed Scholarly Monograph Panel -->
+                <div class="lg:col-span-7 bg-paper border border-rule rounded-lg p-6 flex flex-col justify-between" id="rank-detail-panel">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Table 2: Standardized Latin Suffixes Across ICZN, ICN, and ICNP -->
+            <div class="bg-card border border-rule rounded-lg overflow-hidden shadow-sm">
+                <div class="px-5 py-3.5 bg-botanical-50 border-b border-rule">
+                    <h3 class="font-heading font-bold text-botanical-900 text-sm sm:text-base">
+                        Table 2. คำลงท้ายมาตรฐานภาษาละติน (Standardized Taxonomic Suffixes) ตามประมวลกฎสากล
+                    </h3>
+                    <p class="text-xs text-slate-600 mt-0.5">
+                        ประมวลกฎแต่ละสาขากำหนดคำลงท้ายบังคับเพื่อให้ทราบระดับขั้นของแท็กซอนทันทีที่อ่านชื่อวิทยาศาสตร์
+                    </p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-botanical-900 text-white font-heading">
+                                <th class="py-3 px-4 border-r border-botanical-700">ลำดับขั้น (Rank)</th>
+                                <th class="py-3 px-4 border-r border-botanical-700">พืช (ICN — Plantae)</th>
+                                <th class="py-3 px-4 border-r border-botanical-700">สาหร่าย (ICN — Algae)</th>
+                                <th class="py-3 px-4 border-r border-botanical-700">เห็ดรา (ICN — Fungi)</th>
+                                <th class="py-3 px-4 border-r border-botanical-700">สัตว์ (ICZN — Animalia)</th>
+                                <th class="py-3 px-4">โพรแคริโอต (ICNP)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-rule font-mono text-xs">
+                            <tr class="hover:bg-paper">
+                                <td class="py-2.5 px-4 font-sans font-bold text-oxford-950 bg-paper">Phylum / Division</td>
+                                <td class="py-2.5 px-4 text-botanical-800 font-semibold">-phyta</td>
+                                <td class="py-2.5 px-4 text-botanical-800 font-semibold">-phyta</td>
+                                <td class="py-2.5 px-4 text-botanical-800 font-semibold">-mycota</td>
+                                <td class="py-2.5 px-4 font-sans text-slate-500">(ไม่กำหนดคำลงท้ายตายตัว)</td>
+                                <td class="py-2.5 px-4 text-oxford-800 font-semibold">-ota <span class="font-sans text-[11px] text-slate-500">(เช่น Pseudomonadota)</span></td>
+                            </tr>
+                            <tr class="hover:bg-paper">
+                                <td class="py-2.5 px-4 font-sans font-bold text-oxford-950 bg-paper">Subphylum</td>
+                                <td class="py-2.5 px-4">-phytina</td>
+                                <td class="py-2.5 px-4">-phytina</td>
+                                <td class="py-2.5 px-4">-mycotina</td>
+                                <td class="py-2.5 px-4 font-sans text-slate-500">(ไม่กำหนดตายตัว)</td>
+                                <td class="py-2.5 px-4 font-sans text-slate-500">—</td>
+                            </tr>
+                            <tr class="hover:bg-paper">
+                                <td class="py-2.5 px-4 font-sans font-bold text-oxford-950 bg-paper">Class</td>
+                                <td class="py-2.5 px-4 text-botanical-800 font-semibold">-opsida</td>
+                                <td class="py-2.5 px-4 text-botanical-800 font-semibold">-phyceae</td>
+                                <td class="py-2.5 px-4 text-botanical-800 font-semibold">-mycetes</td>
+                                <td class="py-2.5 px-4 font-sans text-slate-500">(ไม่กำหนดตายตัว)</td>
+                                <td class="py-2.5 px-4 text-oxford-800 font-semibold">-ia <span class="font-sans text-[11px] text-slate-500">(เช่น Bacilli)</span></td>
+                            </tr>
+                            <tr class="hover:bg-paper">
+                                <td class="py-2.5 px-4 font-sans font-bold text-oxford-950 bg-paper">Order</td>
+                                <td class="py-2.5 px-4 text-botanical-800 font-semibold">-ales</td>
+                                <td class="py-2.5 px-4 text-botanical-800 font-semibold">-ales</td>
+                                <td class="py-2.5 px-4 text-botanical-800 font-semibold">-ales</td>
+                                <td class="py-2.5 px-4 font-sans text-slate-500">(มักลงท้าย -iformes ในนก/ปลา)</td>
+                                <td class="py-2.5 px-4 text-oxford-800 font-semibold">-ales</td>
+                            </tr>
+                            <tr class="hover:bg-paper">
+                                <td class="py-2.5 px-4 font-sans font-bold text-oxford-950 bg-paper">Superfamily</td>
+                                <td class="py-2.5 px-4">-acea</td>
+                                <td class="py-2.5 px-4">-acea</td>
+                                <td class="py-2.5 px-4">-acea</td>
+                                <td class="py-2.5 px-4 text-crimson-700 font-semibold">-oidea</td>
+                                <td class="py-2.5 px-4 font-sans text-slate-500">—</td>
+                            </tr>
+                            <tr class="hover:bg-paper bg-amber-50/40">
+                                <td class="py-2.5 px-4 font-sans font-bold text-oxford-950">Family (วงศ์)</td>
+                                <td class="py-2.5 px-4 text-botanical-800 font-bold">-aceae</td>
+                                <td class="py-2.5 px-4 text-botanical-800 font-bold">-aceae</td>
+                                <td class="py-2.5 px-4 text-botanical-800 font-bold">-aceae</td>
+                                <td class="py-2.5 px-4 text-crimson-700 font-bold">-idae</td>
+                                <td class="py-2.5 px-4 text-oxford-800 font-bold">-aceae</td>
+                            </tr>
+                            <tr class="hover:bg-paper">
+                                <td class="py-2.5 px-4 font-sans font-bold text-oxford-950 bg-paper">Subfamily</td>
+                                <td class="py-2.5 px-4">-oideae</td>
+                                <td class="py-2.5 px-4">-oideae</td>
+                                <td class="py-2.5 px-4">-oideae</td>
+                                <td class="py-2.5 px-4 text-crimson-700 font-semibold">-inae</td>
+                                <td class="py-2.5 px-4">-oideae</td>
+                            </tr>
+                            <tr class="hover:bg-paper">
+                                <td class="py-2.5 px-4 font-sans font-bold text-oxford-950 bg-paper">Tribe (เผ่า)</td>
+                                <td class="py-2.5 px-4">-eae</td>
+                                <td class="py-2.5 px-4">-eae</td>
+                                <td class="py-2.5 px-4">-eae</td>
+                                <td class="py-2.5 px-4 text-crimson-700 font-semibold">-ini</td>
+                                <td class="py-2.5 px-4">-eae</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 4: INTERACTIVE REAL SPECIMEN TAXONOMIC LABORATORY
+             ================================================================= -->
+        <section id="sec-specimen-lab" class="scroll-mt-20 space-y-6">
+            <div class="border-b-2 border-oxford-900 pb-3">
+                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-crimson-700">Section 04 • Empirical Specimen Diagnosis</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-oxford-950 mt-1">
+                    ห้องปฏิบัติการจำแนกสิ่งมีชีวิตต้นแบบด้วยภาพถ่ายจริง (Real Specimen Taxonomic Lab)
+                </h2>
+                <p class="text-sm text-slate-600 mt-1">
+                    เลือกสิ่งมีชีวิตต้นแบบ 6 ชนิดเพื่อตรวจสอบภาพถ่ายทางวิทยาศาสตร์ความละเอียดสูง และเกณฑ์ลักษณะร่วมสืบสายพันธุ์ (Synapomorphies) ในทุกขั้นตอนตั้งแต่ <span class="latin-taxon">Domain</span> จนถึง <span class="latin-taxon">Species</span>
+                </p>
+            </div>
+
+            <!-- 6 Model Organisms Selector Tabs -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="specimen-selector-tabs">
+                <!-- Buttons injected via JS -->
+            </div>
+
+            <!-- Specimen Profile & 8-Step Diagnostic Breakdown -->
+            <div class="bg-card border border-rule rounded-lg p-5 sm:p-8 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left: High-Resolution Real Photograph / Micrograph -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <figure class="bg-paper border border-rule rounded-lg p-3">
+                            <div class="relative overflow-hidden rounded border border-rule bg-slate-900 aspect-[4/3] cursor-zoom-in group" onclick="openCurrentSpecimenModal()">
+                                <img id="lab-specimen-img"
+                                     src=""
+                                     alt=""
+                                     class="w-full h-full object-cover specimen-img">
+                                <span id="lab-specimen-type-badge" class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-oxford-950/85 text-white font-mono text-[10px]">
+                                    FIELD SPECIMEN
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded bg-oxford-950/85 text-white font-mono text-[10px] group-hover:bg-crimson-700 transition">
+                                    ขยายดูรายละเอียด 🔍
+                                </span>
+                            </div>
+                            <figcaption class="academic-caption mt-3">
+                                <strong class="text-oxford-950 font-heading" id="lab-fig-num">Figure 4.</strong>
+                                <span id="lab-fig-caption"></span>
+                                <span id="lab-fig-credit" class="text-[11px] text-slate-500 block mt-1"></span>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Nomenclature & Type Metadata Box -->
+                        <div class="bg-oxford-50 border border-rule rounded-lg p-4 space-y-2 text-xs">
+                            <div class="flex justify-between border-b border-rule pb-1.5">
+                                <span class="font-semibold text-slate-600">ชื่อวิทยาศาสตร์และผู้ตั้งชื่อ:</span>
+                                <span id="lab-authority" class="font-serif font-bold text-oxford-950"></span>
+                            </div>
+                            <div class="flex justify-between border-b border-rule pb-1.5">
+                                <span class="font-semibold text-slate-600">ประมวลกฎที่บังคับใช้:</span>
+                                <span id="lab-code" class="font-mono font-semibold text-crimson-700"></span>
+                            </div>
+                            <div class="pt-1">
+                                <span class="font-semibold text-oxford-950 block mb-0.5">ลักษณะวินิจฉัยระดับสปีชีส์ (Species Autapomorphy):</span>
+                                <p id="lab-autapomorphy" class="text-slate-700 leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: 8-Rank Diagnostic Cascade -->
+                    <div class="lg:col-span-7 space-y-2.5" id="lab-cascade-container">
+                        <!-- 8 rows injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 5: BINOMIAL NOMENCLATURE & SPECIES CONCEPTS
+             ================================================================= -->
+        <section id="sec-nomenclature" class="scroll-mt-20 space-y-6">
+            <div class="border-b-2 border-oxford-900 pb-3">
+                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-crimson-700">Section 05 • Nomenclatural Rules &amp; Species Theory</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-oxford-950 mt-1">
+                    กฎการตั้งชื่อวิทยาศาสตร์แบบทวินาม (Binomial Nomenclature) และแนวคิดเรื่องสปีชีส์
+                </h2>
+            </div>
+
+            <!-- Anatomy of Author Citations & Parentheses -->
+            <div class="bg-oxford-950 text-white rounded-lg p-6 sm:p-8 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-6 space-y-4">
+                        <span class="font-mono text-xs uppercase tracking-wider text-amber-300">Syntax of Scientific Names &amp; Author Citations</span>
+                        <div class="bg-oxford-900 border border-oxford-700 rounded-lg p-5">
+                            <div class="font-serif text-2xl sm:text-3xl text-center pb-4 border-b border-oxford-700">
+                                <span class="italic text-amber-300">Panthera</span>
+                                <span class="italic text-emerald-300 ml-1.5">tigris</span>
+                                <span class="not-italic text-slate-200 text-lg sm:text-xl ml-1.5">(Linnaeus, 1758)</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 text-xs">
+                                <div class="bg-oxford-950/70 p-3 rounded border border-oxford-700">
+                                    <strong class="text-amber-300 block mb-1">1. Generic Name</strong>
+                                    <span class="text-slate-300">ชื่อสกุล (คำนามเอกพจน์) ขึ้นต้นด้วย<strong>ตัวพิมพ์ใหญ่</strong> และพิมพ์ตัวเอียง</span>
+                                </div>
+                                <div class="bg-oxford-950/70 p-3 rounded border border-oxford-700">
+                                    <strong class="text-emerald-300 block mb-1">2. Specific Epithet</strong>
+                                    <span class="text-slate-300">คำระบุชนิด (คำคุณศัพท์/คำนามแสดงความเป็นเจ้าของ) ขึ้นต้น<strong>ตัวพิมพ์เล็ก</strong>เสมอ</span>
+                                </div>
+                                <div class="bg-oxford-950/70 p-3 rounded border border-oxford-700">
+                                    <strong class="text-rose-300 block mb-1">3. Parenthetical Citation</strong>
+                                    <span class="text-slate-300">วงเล็บ <span class="font-mono">(Linnaeus, 1758)</span> บ่งชี้ว่าเดิมตั้งชื่อไว้ในสกุลอื่น (<span class="italic">Felis tigris</span>) ก่อนย้ายมาสกุล <span class="italic">Panthera</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 space-y-3 text-xs sm:text-sm text-slate-200">
+                        <h3 class="font-heading font-bold text-lg text-white">หลักการสำคัญของประมวลกฎการตั้งชื่อสากล</h3>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-2.5">
+                                <span class="font-mono text-amber-300 font-bold">01.</span>
+                                <span><strong>หลักลำดับก่อนหลัง (Principle of Priority):</strong> ชื่อวิทยาศาสตร์ที่ถูกต้องของแท็กซอนหนึ่งๆ คือชื่อแรกสุดที่ได้รับการตีพิมพ์อย่างถูกต้องตามเกณฑ์ (Valid publication) ตั้งแต่ ค.ศ. 1758 (สัตว์) หรือ ค.ศ. 1753 (พืช) ชื่อที่ตั้งซ้ำภายหลังถือเป็น <em>Junior Synonym</em></span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="font-mono text-amber-300 font-bold">02.</span>
+                                <span><strong>หลักตัวอย่างต้นแบบ (Typification):</strong> ทุกชื่อสปีชีส์ต้องผูกติดกับตัวอย่างต้นแบบจริงที่เก็บรักษาในพิพิธภัณฑ์ เช่น <strong>Holotype</strong> (ตัวอย่างต้นแบบหลักเพียงชิ้นเดียว), <strong>Paratype</strong> (ตัวอย่างประกอบ) และ <strong>Neotype</strong> (ตัวอย่างตั้งแทนหากของเดิมถูกทำลาย)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="font-mono text-amber-300 font-bold">03.</span>
+                                <span><strong>ชื่อซ้ำคำ (Tautonyms) และตัวย่อพฤกษศาสตร์:</strong> ในสัตววิทยา (<span class="font-mono">ICZN</span>) อนุญาตให้ชื่อสกุลกับคำระบุชนิดเหมือนกันได้ เช่น <span class="latin-binomial text-white">Rattus rattus</span> (หนูท้องขาว) แต่ในพฤกษศาสตร์ (<span class="font-mono">ICN</span>) ห้ามใช้ Tautonym และนิยมย่อชื่อผู้ตั้งชื่อ เช่น <span class="latin-binomial text-white">Oryza sativa</span> L. (<span class="font-mono">L.</span> = Linnaeus)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Four Major Species Concepts Comparison -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="bg-card border border-rule rounded-lg p-5">
+                    <span class="font-mono text-[11px] font-semibold text-oxford-800 uppercase">1. Biological Species Concept (BSC)</span>
+                    <h3 class="font-heading font-bold text-oxford-950 text-base mt-0.5">แนวคิดสปีชีส์เชิงชีววิทยา (Ernst Mayr, 1942)</h3>
+                    <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+                        นิยามสปีชีส์ว่าเป็นกลุ่มประชากรธรรมชาติที่สามารถผสมพันธุ์กันได้จริงหรือมีศักยภาพในการผสมพันธุ์กัน (Interbreeding) และให้กำเนิดลูกหลานที่ไม่เป็นหมัน แต่ถูกแยกขาดทางการสืบพันธุ์ (<strong>Reproductive Isolation</strong>: ทั้งกลไกก่อนระยะไซโกต เช่น พฤติกรรมเกี้ยวพาราสี และหลังระยะไซโกต เช่น ลูกผสมเป็นหมันอย่างล่อ) จากกลุ่มประชากรอื่น <em>ข้อจำกัด: ใช้ไม่ได้กับซากดึกดำบรรพ์และสิ่งมีชีวิตที่สืบพันธุ์แบบไม่อาศัยเพศ (เช่น แบคทีเรีย)</em>
+                    </p>
+                </div>
+
+                <div class="bg-card border border-rule rounded-lg p-5">
+                    <span class="font-mono text-[11px] font-semibold text-botanical-800 uppercase">2. Phylogenetic Species Concept (PSC)</span>
+                    <h3 class="font-heading font-bold text-oxford-950 text-base mt-0.5">แนวคิดสปีชีส์เชิงวิวัฒนาการชาติพันธุ์ (Cracraft, 1983)</h3>
+                    <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+                        นิยามสปีชีส์ว่าเป็นกลุ่มสิ่งมีชีวิตที่เล็กที่สุดที่สามารถวินิจฉัยแยกแยะได้บนต้นไม้วิวัฒนาการ โดยมีบรรพบุรุษร่วมกัน (Monophyletic lineage) และมีลักษณะร่วมสืบสายพันธุ์เฉพาะกลุ่ม (<strong>Synapomorphies</strong>) หรือรหัสพันธุกรรม (DNA Barcoding เช่น ยีน <span class="font-mono">COI</span> ในสัตว์ หรือ <span class="font-mono">rbcL/matK</span> ในพืช) ที่แตกต่างจากกลุ่มอื่นอย่างชัดเจน
+                    </p>
+                </div>
+
+                <div class="bg-card border border-rule rounded-lg p-5">
+                    <span class="font-mono text-[11px] font-semibold text-crimson-700 uppercase">3. Morphological Species Concept (MSC)</span>
+                    <h3 class="font-heading font-bold text-oxford-950 text-base mt-0.5">แนวคิดสปีชีส์เชิงสัณฐานวิทยา (Morphospecies)</h3>
+                    <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+                        จำแนกสปีชีส์โดยอาศัยความแตกต่างของโครงสร้างทางกายวิภาคและสัณฐานวิทยาที่ตรวจวัดได้ เป็นวิธีที่ใช้งานได้จริงทั้งในสิ่งมีชีวิตที่สืบพันธุ์แบบอาศัยเพศ ไม่อาศัยเพศ และซากดึกดำบรรพ์ <em>ข้อจำกัด: อาจเกิดความคลาดเคลื่อนในกรณีของสปีชีส์แฝง (Cryptic species) ที่หน้าตาเหมือนกันแต่ผสมพันธุ์กันไม่ได้</em>
+                    </p>
+                </div>
+
+                <div class="bg-card border border-rule rounded-lg p-5">
+                    <span class="font-mono text-[11px] font-semibold text-amber-800 uppercase">4. Ecological Species Concept (ESC)</span>
+                    <h3 class="font-heading font-bold text-oxford-950 text-base mt-0.5">แนวคิดสปีชีส์เชิงนิเวศวิทยา (Van Valen, 1976)</h3>
+                    <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+                        นิยามสปีชีส์ผ่านบทบาทและช่องว่างทางนิเวศ (<strong>Ecological Niche</strong>) ที่สิ่งมีชีวิตนั้นปรับตัวเข้ากับชุดทรัพยากรและสภาพแวดล้อมเฉพาะเจาะจง โดยแรงคัดเลือกทางธรรมชาติ (Disruptive selection) เป็นตัวรักษารูปแบบของสปีชีส์แม้จะมีการถ่ายเทยีน (Gene flow) เกิดขึ้นบ้างในธรรมชาติ
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 6: REAL SPECIMEN GALLERY ACROSS KINGDOMS & CLADES
+             ================================================================= -->
+        <section id="sec-gallery" class="scroll-mt-20 space-y-6">
+            <div class="border-b-2 border-oxford-900 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span class="font-mono text-xs font-semibold uppercase tracking-widest text-crimson-700">Section 06 • Comparative Biodiversity Plate</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-oxford-950 mt-1">
+                        คลังภาพตัวอย่างสิ่งมีชีวิตจริงข้ามอาณาจักรและสายวิวัฒนาการ
+                    </h2>
+                </div>
+                <!-- Domain Filter Buttons -->
+                <div class="flex flex-wrap gap-1.5 text-xs font-mono no-print">
+                    <button onclick="filterGallery('all')" class="gal-filter-btn px-3 py-1.5 rounded bg-oxford-900 text-white font-semibold" data-filter="all">All Taxa (6)</button>
+                    <button onclick="filterGallery('Bacteria')" class="gal-filter-btn px-3 py-1.5 rounded bg-card border border-rule text-slate-700 hover:bg-oxford-50" data-filter="Bacteria">Bacteria</button>
+                    <button onclick="filterGallery('Archaea')" class="gal-filter-btn px-3 py-1.5 rounded bg-card border border-rule text-slate-700 hover:bg-oxford-50" data-filter="Archaea">Archaea</button>
+                    <button onclick="filterGallery('Eukarya')" class="gal-filter-btn px-3 py-1.5 rounded bg-card border border-rule text-slate-700 hover:bg-oxford-50" data-filter="Eukarya">Eukarya</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="real-specimen-gallery">
+                <!-- Gallery Cards injected via JS -->
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 7: INTERACTIVE DICHOTOMOUS KEY (รูปวิธานแบบไบนารี)
+             ================================================================= -->
+        <section id="dichotomous-section" class="scroll-mt-20 space-y-6 no-print">
+            <div class="border-b-2 border-oxford-900 pb-3">
+                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-crimson-700">Section 07 • Practical Identification Tool</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-oxford-950 mt-1">
+                    รูปวิธานแบบไบนารีเชิงโต้ตอบ (Interactive Dichotomous Taxonomic Key)
+                </h2>
+                <p class="text-sm text-slate-600 mt-1">
+                    เครื่องมือระบุหมวดหมู่สิ่งมีชีวิตนิรนามทีละคู่ลักษณะ (Couplets) ตามเกณฑ์โครงสร้างเซลล์ ชีวเคมีของผนังเซลล์ และสัณฐานวิทยา
+                </p>
+            </div>
+
+            <div class="bg-card border border-rule rounded-lg p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center justify-between border-b border-rule pb-4 mb-6">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded bg-oxford-900 text-white font-mono text-xs font-semibold" id="dk-step-badge">COUPLET 1</span>
+                        <span class="text-xs text-slate-500 font-mono" id="dk-breadcrumb">เริ่มต้นการจำแนก</span>
+                    </div>
+                    <button onclick="resetDichotomousKey()" class="px-3 py-1.5 rounded border border-rule hover:bg-paper text-xs font-semibold text-oxford-900 transition">
+                        ↺ เริ่มต้นใหม่
+                    </button>
+                </div>
+
+                <div id="dk-workspace" class="space-y-4">
+                    <!-- Dichotomous Key Step or Final Result injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 8: UNIVERSITY-LEVEL SELF-ASSESSMENT QUIZ
+             ================================================================= -->
+        <section id="quiz-section" class="scroll-mt-20 space-y-6 no-print">
+            <div class="border-b-2 border-oxford-900 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="font-mono text-xs font-semibold uppercase tracking-widest text-crimson-700">Section 08 • Scholarly Evaluation</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-oxford-950 mt-1">
+                        แบบทดสอบประเมินความรู้ระดับอุดมศึกษา (6 ข้อ)
+                    </h2>
+                </div>
+                <div class="font-mono text-xs bg-oxford-50 border border-rule px-3 py-1.5 rounded text-oxford-950">
+                    คะแนนสะสม: <strong id="quiz-score-display">0 / 6</strong>
+                </div>
+            </div>
+
+            <div class="bg-card border border-rule rounded-lg p-6 sm:p-8 shadow-sm space-y-6" id="quiz-container">
+                <!-- Quiz questions injected via JS -->
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 9: FORMAL APA 7TH REFERENCES & GITHUB PAGES GUIDE
+             ================================================================= -->
+        <section id="sec-references" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Formal Academic Bibliography -->
+            <div class="lg:col-span-7 bg-card border border-rule rounded-lg p-6 sm:p-8">
+                <h2 class="font-heading text-xl font-bold text-oxford-950 border-b border-rule pb-3 mb-4">
+                    บรรณานุกรมและเอกสารอ้างอิงมาตรฐาน (References — APA 7th Edition)
+                </h2>
+                <ul class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed pl-6 -indent-6">
+                    <li>Cracraft, J. (1983). Species concepts and speciation analysis. In R. F. Johnston (Ed.), <em>Current Ornithology</em> (Vol. 1, pp. 159–187). Plenum Press.</li>
+                    <li>Hennig, W. (1966). <em>Phylogenetic Systematics</em> (D. D. Davis &amp; R. Zangerl, Trans.). University of Illinois Press.</li>
+                    <li>International Commission on Zoological Nomenclature [ICZN]. (1999). <em>International Code of Zoological Nomenclature</em> (4th ed.). The International Trust for Zoological Nomenclature.</li>
+                    <li>Linnaeus, C. (1758). <em>Systema Naturae per regna tria naturae, secundum classes, ordines, genera, species, cum characteribus, differentiis, synonymis, locis</em> (10th ed., Vol. 1). Laurentii Salvii.</li>
+                    <li>Mayr, E. (1942). <em>Systematics and the Origin of Species, from the Viewpoint of a Zoologist</em>. Columbia University Press.</li>
+                    <li>Oren, A., Arahal, D. R., Göker, M., Moore, E. R. B., Rossello-Mora, R., &amp; Sutcliffe, I. C. (2023). International Code of Nomenclature of Prokaryotes. Prokaryotic Code (2022 Revision). <em>International Journal of Systematic and Evolutionary Microbiology</em>, 73(5a), 005585.</li>
+                    <li>Turland, N. J., Wiersema, J. H., Barrie, F. R., Greuter, W., Hawksworth, D. L., Herendeen, P. S., ... &amp; Smith, G. F. (Eds.). (2018). <em>International Code of Nomenclature for algae, fungi, and plants (Shenzhen Code)</em>. Koeltz Botanical Books.</li>
+                    <li>Woese, C. R., &amp; Fox, G. E. (1977). Phylogenetic structure of the prokaryotic domain: The primary kingdoms. <em>Proceedings of the National Academy of Sciences</em>, 74(11), 5088–5090.</li>
+                    <li>Woese, C. R., Kandler, O., &amp; Wheelis, M. L. (1990). Towards a natural system of organisms: Proposal for the domains Archaea, Bacteria, and Eucarya. <em>Proceedings of the National Academy of Sciences</em>, 87(12), 4576–4579.</li>
+                </ul>
+            </div>
+
+            <!-- GitHub Pages Deployment Guide & Citation Widget -->
+            <div class="lg:col-span-5 bg-oxford-50 border border-rule rounded-lg p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-oxford-950" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
+                        <h3 class="font-heading font-bold text-lg text-oxford-950">คู่มือเผยแพร่ขึ้น GitHub Pages</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        ไฟล์นี้ถูกพัฒนาในรูปแบบ <strong>Self-Contained Single-File Static Application</strong> ไม่ต้องติดตั้ง Node.js หรือ Build Tools ใดๆ สามารถอัปโหลดขึ้น GitHub ได้ทันที:
+                    </p>
+                    <ol class="list-decimal list-inside space-y-1.5 text-xs text-slate-700 font-sans">
+                        <li>บันทึกโค้ดหน้านี้เป็นไฟล์ชื่อ <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-rule text-crimson-700">index.html</code></li>
+                        <li>สร้าง Repository ใหม่บน GitHub (เช่น <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-rule">taxonomic-hierarchy</code>)</li>
+                        <li>อัปโหลดไฟล์ <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-rule">index.html</code> เข้าสู่สาขา <code class="font-mono">main</code></li>
+                        <li>ไปที่ <strong>Settings → Pages</strong> เลือก Source เป็น <em>Deploy from a branch</em> (<code class="font-mono">main</code> / <code class="font-mono">/root</code>) แล้วกด <strong>Save</strong></li>
+                    </ol>
+                </div>
+
+                <!-- APA Citation Copy Box -->
+                <div class="pt-4 border-t border-rule space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[11px] font-bold text-oxford-900 uppercase">Cite This Monograph (APA 7th):</span>
+                        <button onclick="copyCitation()" id="copy-cite-btn" class="px-2.5 py-1 rounded bg-oxford-900 hover:bg-oxford-800 text-white text-xs font-medium transition">
+                            คัดลอกบรรณานุกรม
+                        </button>
+                    </div>
+                    <p id="citation-text" class="text-[11px] font-mono bg-white p-3 rounded border border-rule text-slate-600 leading-relaxed">
+                        Department of Biological Systematics. (2026). The Taxonomic Hierarchy, Molecular Phylogenetics, and International Codes of Biological Nomenclature: From Domain to Species. Open Educational Monograph Series.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         ACADEMIC FOOTER
+         ===================================================================== -->
+    <footer class="bg-oxford-950 text-slate-300 border-t border-oxford-800 py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div>
+                <strong class="font-serif text-white">TAXONOMIC HIERARCHY &amp; BIOLOGICAL SYSTEMATICS</strong>
+                <span class="block sm:inline sm:ml-2 text-slate-400">• สื่อการสอนเชิงวิชาการพร้อมภาพถ่ายจริงทางวิทยาศาสตร์ (Wikimedia Commons Open Access)</span>
+            </div>
+            <div class="flex items-center gap-3 font-mono">
+                <span class="px-2.5 py-1 rounded bg-oxford-900 border border-oxford-700 text-slate-200">CC BY-SA 4.0</span>
+                <a href="#top" class="px-2.5 py-1 rounded bg-botanical-800 hover:bg-botanical-700 text-white transition">Top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         FIGURE LIGHTBOX MODAL (ขยายตรวจสอบภาพถ่ายทางวิทยาศาสตร์และข้อมูลอ้างอิง)
+         ===================================================================== -->
+    <div id="figure-modal" class="fixed inset-0 z-50 hidden bg-oxford-950/90 backdrop-blur-sm flex items-center justify-center p-4 no-print" onclick="closeFigureModal(event)">
+        <div class="bg-card border border-rule rounded-lg max-w-4xl w-full overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-5 py-3 bg-oxford-950 text-white border-b border-oxford-800">
+                <span id="modal-fig-title" class="font-heading font-bold text-sm">Figure Inspection</span>
+                <button onclick="closeFigureModal()" class="px-2.5 py-1 rounded bg-oxford-800 hover:bg-crimson-700 text-xs font-mono transition">ปิด [ESC]</button>
+            </div>
+            <div class="bg-slate-950 flex items-center justify-center max-h-[65vh] overflow-hidden">
+                <img id="modal-fig-img" src="" alt="" class="max-h-[65vh] w-auto object-contain">
+            </div>
+            <div class="p-5 bg-paper text-xs sm:text-sm space-y-1.5">
+                <p id="modal-fig-caption" class="text-slate-800 leading-relaxed"></p>
+                <p id="modal-fig-credit" class="text-xs font-mono text-slate-500"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT ENGINE: WIKIPEDIA/COMMONS RESOLVER, INTERACTIVE LAB & KEY
+         ===================================================================== -->
+    <script>
+        // -----------------------------------------------------------------
+        // 1. Mobile Menu Toggle
+        // -----------------------------------------------------------------
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // -----------------------------------------------------------------
+        // 2. Real Scientific Figure Registry & Lightbox Modal
+        // -----------------------------------------------------------------
+        const figureRegistry = {
+            'fig-linnaeus': {
+                title: 'Figure 1 — Carolus Linnaeus (1707–1778)',
+                src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Carl_von_Linn%C3%A9.jpg?width=1000',
+                wiki: 'Carl_Linnaeus',
+                caption: 'Carolus Linnaeus (Carl von Linné) ผู้วางรากฐานการจัดจำแนกสิ่งมีชีวิตแบบลำดับขั้นซ้อน (Nested Hierarchy) และระบบการตั้งชื่อทวินาม (Binomial Nomenclature) ในผลงาน Systema Naturae (1758)',
+                credit: 'ภาพวาดสีน้ำมันโดย Alexander Roslin (1775) • Nationalmuseum, Stockholm / Wikimedia Commons (Public Domain)'
+            },
+            'fig-archaeopteryx': {
+                title: 'Figure 2 — Archaeopteryx lithographica (Berlin Specimen)',
+                src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Archaeopteryx_lithographica_(Berlin_specimen).jpg?width=1000',
+                wiki: 'Archaeopteryx',
+                caption: 'ซากดึกดำบรรพ์ Archaeopteryx lithographica von Meyer, 1861 (ตัวอย่างเบอร์ลิน MB.Av.101) แสดงลักษณะร่วมของไดโนเสาร์เทอโรพอด (ฟัน กรงเล็บที่ปีก กระดูกหางยาว) และนก (ขนปีกแบบอสมมาตรและกระดูกไหปลาร้าเชื่อมติดกัน)',
+                credit: 'Museum für Naturkunde, Berlin • ถ่ายภาพโดย H. Raab / Wikimedia Commons (CC BY-SA 3.0)'
+            },
+            'fig-domain-bacteria': {
+                title: 'Figure 3A — Escherichia coli (SEM Micrograph)',
+                src: 'https://commons.wikimedia.org/wiki/Special:FilePath/EscherichiaColi_NIAID.jpg?width=1000',
+                wiki: 'Escherichia_coli',
+                caption: 'ภาพถ่ายจากกล้องจุลทรรศน์อิเล็กตรอนแบบส่องกราด (Scanning Electron Micrograph) ของแบคทีเรีย Escherichia coli กำลังขยาย 10,000 เท่า แสดงสัณฐานวิทยาแบบท่อน (Bacillus) ใน Domain Bacteria',
+                credit: 'Eric Erbe, digital colorization by Christopher Pooley / USDA Agricultural Research Service (Public Domain)'
+            },
+            'fig-domain-archaea': {
+                title: 'Figure 3B — Halobacterium sp. strain NRC-1',
+                src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Halobacteria.jpg?width=1000',
+                wiki: 'Halobacterium',
+                caption: 'ภาพถ่ายจุลทรรศน์ของจุลินทรีย์อาร์เคีย Halobacterium sp. strain NRC-1 ใน Domain Archaea ซึ่งเจริญในแหล่งน้ำเค็มจัดและสร้างโปรตีน Bacteriorhodopsin สีม่วงแดงเพื่อเปลี่ยนพลังงานแสงเป็น ATP',
+                credit: 'NASA / Wikimedia Commons (Public Domain)'
+            },
+            'fig-domain-eukarya': {
+                title: 'Figure 3C — Amanita muscaria (L.) Lam.',
+                src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Amanita_muscaria_3_vliegenzwammen_op_rij.jpg?width=1000',
+                wiki: 'Amanita_muscaria',
+                caption: 'ดอกเห็ด (Basidiocarp) ของ Amanita muscaria (L.) Lam. ตัวแทนของ Domain Eukarya (Kingdom Fungi, Phylum Basidiomycota) ที่มีเซลล์ยูแคริโอต ผนังเซลล์ไคทิน และดำรงชีวิตแบบผู้ย่อยสลายและเอ็กโทไมคอร์ไรซา',
+                credit: 'Onderwijsgek / Wikimedia Commons (CC BY-SA 3.0)'
+            }
+        };
+
+        // Automatic Wikipedia REST API Thumbnail Resolver for resilience
+        async function resolveWikiThumbnails() {
+            const imgs = document.querySelectorAll('img[data-wiki]');
+            for (const img of imgs) {
+                const pageTitle = img.getAttribute('data-wiki');
+                if (!pageTitle) continue;
+                try {
+                    const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(pageTitle)}`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.thumbnail && data.thumbnail.source) {
+                            // Keep high-res Special:FilePath if loaded, otherwise fallback to REST thumbnail
+                            img.onerror = () => {
+                                img.src = data.thumbnail.source;
+                            };
+                        }
+                    }
+                } catch (e) {
+                    // Fail silently and retain primary Special:FilePath URL
+                }
+            }
+        }
+
+        function openFigureModal(figKey) {
+            const fig = figureRegistry[figKey];
+            if (!fig) return;
+            document.getElementById('modal-fig-title').textContent = fig.title;
+            document.getElementById('modal-fig-img').src = fig.src;
+            document.getElementById('modal-fig-caption').textContent = fig.caption;
+            document.getElementById('modal-fig-credit').textContent = fig.credit;
+            document.getElementById('figure-modal').classList.remove('hidden');
+        }
+
+        function closeFigureModal(e) {
+            if (!e || e.target.id === 'figure-modal') {
+                document.getElementById('figure-modal').classList.add('hidden');
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeFigureModal();
+        });
+
+        // -----------------------------------------------------------------
+        // 3. Interactive 8-Rank Scholarly Inspector (Section 3)
+        // -----------------------------------------------------------------
+        const eightRanksData = [
+            {
+                rank: 'Rank I • Domain (โดเมน / เขต)',
+                latin: 'Regio / Dominium',
+                scope: 'ระดับสูงสุดและครอบคลุมกว้างที่สุด (Highest & Most Inclusive Rank)',
+                definition: 'ลำดับขั้นสูงสุดในอนุกรมวิธานสมัยใหม่ เสนอโดย Carl R. Woese, Otto Kandler และ Mark L. Wheelis ในปี ค.ศ. 1990 เพื่อสะท้อนการแตกสายวิวัฒนาการระดับปฐมภูมิของสิ่งมีชีวิตทั้งหมดบนโลกออกเป็น 3 สายหลัก ได้แก่ Bacteria, Archaea และ Eukarya',
+                criteria: 'ความแตกต่างของลำดับนิวคลีโอไทด์ในยีน 16S และ 18S small-subunit ribosomal RNA (SSU rRNA), โครงสร้างพันธะเคมีของลิพิดในเยื่อหุ้มเซลล์ (พันธะ Ester เทียบกับ Ether), การมีอยู่ของ Peptidoglycan และโครงสร้างเอนไซม์ RNA polymerase',
+                examples: 'Domain Bacteria, Domain Archaea, Domain Eukarya'
+            },
+            {
+                rank: 'Rank II • Kingdom (อาณาจักร)',
+                latin: 'Regnum',
+                scope: 'ระดับรองจาก Domain แบ่งกลุ่มสิ่งมีชีวิตตามระดับความซับซ้อนของเซลล์และโภชนาการ',
+                definition: 'จัดกลุ่มสิ่งมีชีวิตขนาดใหญ่บนพื้นฐานของโครงสร้างเซลล์ (โพรแคริโอต vs. ยูแคริโอต) การรวมตัวของเซลล์เป็นเนื้อเยื่อ (เซลล์เดียว vs. หลายเซลล์) และรูปแบบการได้รับพลังงานและคาร์บอน ปัจจุบันนิยมศึกษาระบบ 6 อาณาจักร (หรือ 7 อาณาจักรตาม Ruggiero et al., 2015)',
+                criteria: 'ชนิดของสารประกอบในผนังเซลล์ (Peptidoglycan, Chitin, Cellulose หรือไม่มีผนังเซลล์) วิธีการโภชนาการ (Photoautotroph, Absorptive heterotroph, Ingestive heterotroph) และการพัฒนาการระยะเอ็มบริโอ',
+                examples: 'Kingdom Eubacteria, Archaebacteria, Protista (Paraphyletic), Fungi, Plantae, Animalia'
+            },
+            {
+                rank: 'Rank III • Phylum / Division (ไฟลัม / ดิวิชัน)',
+                latin: 'Phylum (Zoology) / Divisio (Botany)',
+                scope: 'การจัดจำแนกตามแบบแผนโครงสร้างพื้นฐานของร่างกาย (Bauplan / Body Plan)',
+                definition: 'รวบรวมสิ่งมีชีวิตในอาณาจักรเดียวกันที่มีแผนผังโครงสร้างร่างกายและแบบแผนการเจริญเติบโตระยะตัวอ่อน (Embryogenesis) ร่วมกัน ในทางพฤกษศาสตร์และราวิทยาดั้งเดิมใช้คำว่า Division แต่ประมวลกฎ ICN ปัจจุบันอนุญาตให้ใช้ Phylum ได้อย่างเท่าเทียม',
+                criteria: 'สมมาตรของร่างกาย (Radial vs. Bilateral), จำนวนชั้นเนื้อเยื่อตัวอ่อน (Diploblastic vs. Triploblastic), ช่องว่างในลำตัว (Coelom), การพัฒนาของบลาสโทพอร์ (Protostomia vs. Deuterostomia) หรือการมีเนื้อเยื่อลำเลียง (Vascular tissue) ในพืช',
+                examples: 'Phylum Chordata, Arthropoda, Mollusca, Magnoliophyta (-phyta), Ascomycota (-mycota)'
+            },
+            {
+                rank: 'Rank IV • Class (ชั้น / คลาส)',
+                latin: 'Classis',
+                scope: 'กลุ่มย่อยภายใน Phylum ที่มีลักษณะทางสรีรวิทยาและกายวิภาคเฉพาะทางร่วมกัน',
+                definition: 'แบ่งสิ่งมีชีวิตภายในไฟลัมเดียวกันออกเป็นกลุ่มที่มีลักษณะวิวัฒนาการร่วมกันชัดเจนมากขึ้น เช่น การปรับตัวสู่การดำรงชีวิตบนบก ระบบควบคุมอุณหภูมิร่างกาย หรือโครงสร้างเมล็ดและใบเลี้ยงในพืชดอก',
+                criteria: 'โครงสร้างปกคลุมร่างกาย (ขนเส้น ขนนก เกล็ด), ระบบหายใจและหมุนเวียนเลือด, การสืบพันธุ์และเลี้ยงดูตัวอ่อน หรือจำนวนใบเลี้ยงและรูปแบบเส้นใบในพืช',
+                examples: 'Class Mammalia, Aves, Reptilia, Insecta, Liliopsida (-opsida), Agaricomycetes (-mycetes)'
+            },
+            {
+                rank: 'Rank V • Order (อันดับ / ออร์เดอร์)',
+                latin: 'Ordo',
+                scope: 'กลุ่มของวงศ์ (Families) หลายวงศ์ที่มีความสัมพันธ์ใกล้ชิดทางสายวิวัฒนาการ',
+                definition: 'จัดรวมวงศ์ที่มีบรรพบุรุษร่วมกันและมีลักษณะปรับตัวเฉพาะทางด้านนิเวศวิทยาหรือโครงสร้างอวัยวะร่วมกัน ในพืช สาหร่าย เห็ดรา และโพรแคริโอต ชื่ออันดับจะลงท้ายด้วย -ales เสมอ',
+                criteria: 'ชุดฟันและกลไกการบดเคี้ยวในสัตว์เลี้ยงลูกด้วยน้ำนม โครงสร้างปีกและปากในแมลง หรือโครงสร้างสมมาตรของดอกและเกสรในพืชดอก',
+                examples: 'Order Carnivora, Primates, Diptera, Poales (-ales), Agaricales (-ales)'
+            },
+            {
+                rank: 'Rank VI • Family (วงศ์ / แฟมิลี)',
+                latin: 'Familia',
+                scope: 'ลำดับขั้นสำคัญที่เชื่อมระหว่าง Order และ Genus • มีคำลงท้ายบังคับชัดเจน',
+                definition: 'ประกอบด้วยสกุล (Genera) หลายสกุลที่มีบรรพบุรุษร่วมกันไม่นานนักและมีโครงสร้างทางสัณฐานวิทยาคล้ายคลึงกันมาก นักอนุกรมวิธานภาคสนามมักระบุตัวตนสิ่งมีชีวิตเบื้องต้นที่ระดับวงศ์ก่อนจำแนกสกุลและชนิด',
+                criteria: 'คำลงท้ายมาตรฐานสากล: ในสัตว์ (ICZN) ลงท้ายด้วย -idae เสมอ (เช่น Felidae, Hominidae) ส่วนในพืช เห็ดรา สาหร่าย และแบคทีเรีย ลงท้ายด้วย -aceae เสมอ (เช่น Poaceae, Amanitaceae, Enterobacteriaceae)',
+                examples: 'Family Felidae, Hominidae, Drosophilidae, Poaceae, Amanitaceae, Enterobacteriaceae'
+            },
+            {
+                rank: 'Rank VII • Genus (สกุล / จีนัส)',
+                latin: 'Genus (พหูพจน์: Genera)',
+                scope: 'กลุ่มของสปีชีส์ที่มีความใกล้ชิดทางพันธุกรรมสูงและเป็นคำแรกของชื่อทวินาม',
+                definition: 'รวมสปีชีส์ที่มีความสัมพันธ์ใกล้ชิดทางสายวิวัฒนาการสูงมากและมีลักษณะทางสัณฐานวิทยาที่จดจำได้ว่าเป็นกลุ่มเดียวกัน ชื่อสกุลเป็นคำนามเอกพจน์ ต้องขึ้นต้นด้วยอักษรตัวพิมพ์ใหญ่และพิมพ์ตัวเอียงเสมอ สกุลที่มีเพียงสปีชีส์เดียวเรียกว่า Monotypic Genus',
+                criteria: 'ความคล้ายคลึงของจีโนมและสัณฐานวิทยาเชิงลึก โครงสร้างอวัยวะสืบพันธุ์ และลักษณะร่วมเฉพาะสกุล (Generic synapomorphies)',
+                examples: 'Genus Panthera, Homo, Oryza, Drosophila, Amanita, Escherichia'
+            },
+            {
+                rank: 'Rank VIII • Species (ชนิด / สปีชีส์)',
+                latin: 'Species',
+                scope: 'หน่วยพื้นฐานที่สุดของอนุกรมวิธานและความหลากหลายทางชีวภาพ',
+                definition: 'ลำดับขั้นพื้นฐานที่สุดในระบบอนุกรมวิธาน หมายถึงกลุ่มประชากรธรรมชาติที่สามารถผสมพันธุ์กันได้และให้กำเนิดลูกหลานที่ไม่เป็นหมัน แต่ถูกแยกขาดทางการสืบพันธุ์จากกลุ่มอื่น (Biological Species Concept) เขียนด้วยชื่อทวินามตัวเอียงประกอบด้วย Generic name + Specific epithet',
+                criteria: 'การแยกขาดทางการสืบพันธุ์ (Reproductive isolation), ความเข้ากันได้ของชุดโครโมโซม, ลักษณะจำเพาะระดับชนิด (Autapomorphy) และความต่อเนื่องทางพันธุกรรม',
+                examples: 'Panthera tigris, Homo sapiens, Oryza sativa, Drosophila melanogaster, Amanita muscaria, Escherichia coli'
+            }
+        ];
+
+        function selectEightRank(index) {
+            const listEl = document.getElementById('rank-selector-list');
+            const panelEl = document.getElementById('rank-detail-panel');
+            const item = eightRanksData[index];
+
+            // Render left list buttons
+            listEl.innerHTML = eightRanksData.map((r, i) => `
+                <button onclick="selectEightRank(${i})" class="rank-row w-full text-left px-4 py-2.5 rounded border ${i === index ? 'active font-bold text-oxford-950' : 'bg-paper border-rule text-slate-700 hover:bg-oxford-50'} flex items-center justify-between text-xs sm:text-sm">
+                    <span>${r.rank}</span>
+                    <span class="font-serif italic text-xs text-slate-500">${r.latin.split(' ')[0]}</span>
+                </button>
+            `).join('');
+
+            // Render right monograph panel
+            panelEl.innerHTML = `
+                <div class="space-y-4">
+                    <div class="border-b border-rule pb-3">
+                        <span class="font-mono text-xs text-crimson-700 font-semibold">${item.scope}</span>
+                        <h3 class="font-heading text-xl sm:text-2xl font-bold text-oxford-950 mt-1">${item.rank}</h3>
+                        <p class="font-serif italic text-sm text-slate-500">ภาษาละติน: ${item.latin}</p>
+                    </div>
+                    <div class="space-y-3 text-xs sm:text-sm text-slate-800">
+                        <div>
+                            <h4 class="font-heading font-bold text-oxford-900">คำจำกัดความทางอนุกรมวิธาน:</h4>
+                            <p class="mt-1 leading-relaxed text-justify">${item.definition}</p>
+                        </div>
+                        <div class="bg-card p-3.5 rounded border border-rule">
+                            <h4 class="font-heading font-bold text-botanical-900 text-xs uppercase tracking-wider mb-1">เกณฑ์วินิจฉัยและหลักฐานเชิงระบบ (Diagnostic Criteria):</h4>
+                            <p class="leading-relaxed text-slate-700">${item.criteria}</p>
+                        </div>
+                        <div class="bg-oxford-50 p-3.5 rounded border border-rule">
+                            <h4 class="font-heading font-bold text-oxford-950 text-xs uppercase tracking-wider mb-1">ตัวอย่างแท็กซอนมาตรฐาน (Standard Taxa):</h4>
+                            <p class="font-serif text-oxford-900 font-medium">${item.examples}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between pt-4 mt-4 border-t border-rule text-xs font-mono">
+                    <button onclick="selectEightRank(${(index - 1 + eightRanksData.length) % eightRanksData.length})" class="px-3 py-1.5 rounded bg-card border border-rule hover:bg-oxford-50 text-oxford-900">
+                        ← ลำดับขั้นที่สูงกว่า
+                    </button>
+                    <span class="text-slate-500">Rank ${index + 1} of 8</span>
+                    <button onclick="selectEightRank(${(index + 1) % eightRanksData.length})" class="px-3 py-1.5 rounded bg-oxford-900 hover:bg-oxford-800 text-white">
+                        ลำดับขั้นที่ย่อยกว่า →
+                    </button>
+                </div>
+            `;
+        }
+
+        // -----------------------------------------------------------------
+        // 4. Interactive Real Specimen Laboratory (6 Model Organisms)
+        // -----------------------------------------------------------------
+        const labSpecimens = {
+            tiger: {
+                tabName: 'Panthera tigris',
+                tabSub: 'เสือโคร่ง (สัตว์เลี้ยงลูกด้วยนม)',
+                figNum: 'Figure 4.',
+                badge: 'IN-SITU ZOOLOGICAL SPECIMEN',
+                img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Panthera_tigris_tigris_Tidoba_20150306.jpg?width=800',
+                wiki: 'Tiger',
+                caption: 'เสือโคร่งเบงกอล Panther tigris tigris (Linnaeus, 1758) ในถิ่นอาศัยธรรมชาติ เขตสงวนพันธุ์เสือทาดอบา ประเทศอินเดีย แสดงลายพาดกลอนสีดำบนพื้นขนสีส้มอมน้ำตาล',
+                credit: 'ที่มาภาพ: Siddharth Mallya / Wikimedia Commons (CC BY-SA 4.0)',
+                authority: 'Panthera tigris (Linnaeus, 1758)',
+                code: 'ICZN (International Code of Zoological Nomenclature)',
+                autapomorphy: 'มีลวดลายแถบสีดำพาดขวางตลอดลำตัวที่เป็นเอกลักษณ์เฉพาะปัจเจกบุคคล และเป็นสมาชิกขนาดใหญ่ที่สุดในวงศ์ Felidae (น้ำหนักตัวผู้สูงถึง 260–300 กก.)',
+                ranks: [
+                    { rank: '1. Domain', taxon: 'Eukarya', synapomorphy: 'เซลล์มีเยื่อหุ้มนิวเคลียส 2 ชั้น ไมโทคอนเดรีย ไรโบโซม 80S และโครโมโซมเส้นตรงพันรอบโปรตีนฮิสโตน' },
+                    { rank: '2. Kingdom', taxon: 'Animalia', synapomorphy: 'สิ่งมีชีวิตหลายเซลล์ ไม่มีผนังเซลล์ ยึดเกาะเซลล์ด้วยคอลลาเจน บริโภคอาหารแล้วย่อยภายในร่างกาย มีระยะตัวอ่อนบลาสทูลา' },
+                    { rank: '3. Phylum', taxon: 'Chordata', synapomorphy: 'มีโนโทคอร์ด (Notochord) เส้นประสาทกลวงด้านหลัง ช่องเหงือกที่คอหอย และหางหลังทวารหนักในระยะตัวอ่อน' },
+                    { rank: '4. Class', taxon: 'Mammalia', synapomorphy: 'มีต่อมน้ำนม (Mammary glands) ขนเส้น (Hair) กระดูกหูชั้นกลาง 3 ชิ้น (Malleus, Incus, Stapes) และควบคุมอุณหภูมิร่างกายคงที่' },
+                    { rank: '5. Order', taxon: 'Carnivora', synapomorphy: 'มีฟันกรามตัดเนื้อคู่เฉพาะ (Carnassial pair: ฟันกรามน้อยบนซี่ที่ 4 สบกับฟันกรามล่างซี่ที่ 1) สำหรับเฉือนเนื้อ' },
+                    { rank: '6. Family', taxon: 'Felidae', synapomorphy: 'กะโหลกศีรษะสั้น กรงเล็บหดเก็บในปลอกได้ (Retractile claws) เดินลงน้ำหนักที่ปลายนิ้ว (Digitigrade) และมีปุ่มลิ้นสาก' },
+                    { rank: '7. Genus', taxon: 'Panthera', synapomorphy: 'กระดูกไฮออยด์ (Epihyal) เปลี่ยนเป็นเอ็นยืดหยุ่นและสายเสียงมีแผ่นไขมันหนา ทำให้ส่งเสียงคำรามก้องกังวานได้' },
+                    { rank: '8. Species', taxon: 'Panthera tigris', synapomorphy: 'ลายพาดกลอนแนวตั้งสีดำบนขนสีส้มทอง กะโหลกส่วนจมูกกว้าง และแยกขาดทางการสืบพันธุ์ตามธรรมชาติจากสกุล Panthera อื่น' }
+                ]
+            },
+            human: {
+                tabName: 'Homo sapiens',
+                tabSub: 'มนุษย์ยุคใหม่ (Osteology)',
+                figNum: 'Figure 5.',
+                badge: 'OSTEOLOGICAL CRANIAL SPECIMEN',
+                img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Human_skull_front_bones.svg?width=800',
+                wiki: 'Human_skull',
+                caption: 'แบบจำลองทางกายวิภาคของกะโหลกศีรษะมนุษย์ยุคใหม่ Homo sapiens Linnaeus, 1758 แสดงกระดูกหน้าผาก (Frontal bone) ที่ตั้งชัน เบ้าตามองไปด้านหน้า และกระดูกขากรรไกรล่างที่มีคางยื่นเด่นชัด',
+                credit: 'ที่มาภาพ: LadyofHats (Mariana Ruiz Villarreal) / Wikimedia Commons (Public Domain)',
+                authority: 'Homo sapiens Linnaeus, 1758',
+                code: 'ICZN (ไม่มีวงเล็บ เนื่องจากยังคงอยู่ในสกุล Homo ที่ Linnaeus ตั้งไว้)',
+                autapomorphy: 'กะโหลกศีรษะทรงกลมสูง ปริมาตรสมองเฉลี่ย 1,350 ลบ.ซม. สันคิ้วลดรูป มีคางยื่นเด่นชัด (Mental protuberance) และเดินสองขาตัวตรงสมบูรณ์',
+                ranks: [
+                    { rank: '1. Domain', taxon: 'Eukarya', synapomorphy: 'เซลล์ยูแคริโอต มีระบบเยื่อหุ้มภายในเซลล์ครบถ้วนและไรโบโซมขนาด 80S' },
+                    { rank: '2. Kingdom', taxon: 'Animalia', synapomorphy: 'สิ่งมีชีวิตหลายเซลล์แบบ Heterotroph ไม่มีผนังเซลล์ มีเนื้อเยื่อประสาทและกล้ามเนื้อ' },
+                    { rank: '3. Phylum', taxon: 'Chordata', synapomorphy: 'มีแกนสันหลังพัฒนาเป็นกระดูกสันหลัง (Vertebral column) และไขสันหลังด้านหลัง' },
+                    { rank: '4. Class', taxon: 'Mammalia', synapomorphy: 'เลี้ยงลูกด้วยน้ำนม มีขนปกคลุม มีกระบังลม (Diaphragm) และหัวใจ 4 ห้องสมบูรณ์' },
+                    { rank: '5. Order', taxon: 'Primates', synapomorphy: 'เบ้าตาหันไปด้านหน้ามีขอบกระดูกล้อมรอบ เล็บแบนแทนกรงเล็บ นิ้วหัวแม่มือหยิบจับตรงข้ามนิ้วอื่นได้ (Opposable thumb)' },
+                    { rank: '6. Family', taxon: 'Hominidae', synapomorphy: 'วงศ์ลิงใหญ่และมนุษย์ ไม่มีหาง กระดูกอกกว้าง ข้อไหล่หมุนได้ 360 องศา และมีฟันกรามรูปแบบ Y-5' },
+                    { rank: '7. Genus', taxon: 'Homo', synapomorphy: 'ช่องเปิดท้ายทอย (Foramen magnum) อยู่ใต้ฐานกะโหลกเพื่อการเดินสองขาตัวตรง สมองขยายใหญ่และประดิษฐ์เครื่องมือซับซ้อน' },
+                    { rank: '8. Species', taxon: 'Homo sapiens', synapomorphy: 'หน้าผากตั้งตรง ใบหน้าหดสั้นอยู่ใต้สมองส่วนหน้า มีคางยื่นชัดเจน และมีโครงสร้างกล่องเสียงเอื้อต่อภาษาพูด' }
+                ]
+            },
+            rice: {
+                tabName: 'Oryza sativa',
+                tabSub: 'ข้าวเจ้าเอเชีย (พฤกษศาสตร์)',
+                figNum: 'Figure 6.',
+                badge: 'BOTANICAL SPECIMEN',
+                img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Oryza_sativa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-232.jpg?width=800',
+                wiki: 'Oryza_sativa',
+                caption: 'ภาพวาดทางพฤกษศาสตร์คลาสสิกและโครงสร้างอวัยวะสืบพันธุ์ของข้าวเจ้า Oryza sativa L. แสดงช่อดอกแบบพานิเคิล (Panicle) เกสรเพศผู้ 6 อัน และผลแบบแคริออปซิส (Caryopsis)',
+                credit: 'ที่มาภาพ: Franz Eugen Köhler, Köhler’s Medizinal-Pflanzen (1897) / Wikimedia Commons (Public Domain)',
+                authority: 'Oryza sativa L.',
+                code: 'ICN (International Code of Nomenclature for algae, fungi, and plants)',
+                autapomorphy: 'พืชล้มลุกปีเดียวที่มีการคัดเลือกพันธุกรรมให้แกนช่อดอก (Rachis) เหนียวไม่เปราะหักง่าย ทำให้เมล็ดติดอยู่บนรวงจนถึงระยะเก็บเกี่ยว',
+                ranks: [
+                    { rank: '1. Domain', taxon: 'Eukarya', synapomorphy: 'เซลล์ยูแคริโอต มีนิวเคลียส ไมโทคอนเดรีย และคลอโรพลาสต์จากการเอนโดซิมไบโอซิส' },
+                    { rank: '2. Kingdom', taxon: 'Plantae', synapomorphy: 'พืชบกหลายเซลล์ ผนังเซลล์สารเซลลูโลส มีคลอโรฟิลล์ a และ b สังเคราะห์ด้วยแสงและมีวงจรชีวิตแบบสลับ' },
+                    { rank: '3. Phylum', taxon: 'Magnoliophyta', synapomorphy: 'พืชดอก (Angiosperms) มีท่อลำเลียงไซเล็มและโฟลเอ็ม มีดอกและรังไข่ห่อหุ้มออวุลเจริญเป็นผล' },
+                    { rank: '4. Class', taxon: 'Liliopsida', synapomorphy: 'พืชใบเลี้ยงเดี่ยว (Monocotyledons) เมล็ดมีใบเลี้ยง 1 ใบ เส้นใบเรียงขนาน ท่อลำเลียงกระจายในลำต้น' },
+                    { rank: '5. Order', taxon: 'Poales', synapomorphy: 'อันดับหญ้าและกก ดอกขนาดเล็กลดรูปไม่มีกลีบดอกสีสันสดใส อาศัยลมช่วยถ่ายเรณู' },
+                    { rank: '6. Family', taxon: 'Poaceae', synapomorphy: 'วงศ์หญ้า ลำต้นกลมเป็นข้อปล้องกลวง (Culm) ใบเรียงสลับ 2 แถว และผลชนิดเมล็ดธัญพืช (Caryopsis)' },
+                    { rank: '7. Genus', taxon: 'Oryza', synapomorphy: 'สกุลข้าว ช่อดอกย่อย (Spikelet) มีดอกสมบูรณ์เพศเพียง 1 ดอก มีกาบรองดอกลดรูป 2 อัน และเกสรเพศผู้ 6 อัน' },
+                    { rank: '8. Species', taxon: 'Oryza sativa', synapomorphy: 'ข้าวปลูกเอเชีย (2n = 24, จีโนม AA) ลิ้นใบ (Ligule) ยาว 15–30 มม. ปลายแหลมแยก 2 แฉก' }
+                ]
+            },
+            drosophila: {
+                tabName: 'Drosophila melanogaster',
+                tabSub: 'แมลงหวี่ (สัตว์ขาปล้อง)',
+                figNum: 'Figure 7.',
+                badge: 'ENTOMOLOGICAL MACRO PHOTOGRAPH',
+                img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Drosophila_melanogaster_Proboscis.jpg?width=800',
+                wiki: 'Drosophila_melanogaster',
+                caption: 'ภาพถ่ายมาโครความละเอียดสูงของแมลงหวี่ Drosophila melanogaster Meigen, 1830 แสดงตารวมสีแดงสด (Compound eyes) ขนรับสัมผัสที่อก และปีกคู่หน้าใส',
+                credit: 'ที่มาภาพ: Sanjay Acharya / Wikimedia Commons (CC BY-SA 4.0)',
+                authority: 'Drosophila melanogaster Meigen, 1830',
+                code: 'ICZN (International Code of Zoological Nomenclature)',
+                autapomorphy: 'มีจำนวนโครโมโซมเพียง 4 คู่ (2n = 8) มีโครโมโซมขนาดยักษ์ในต่อมน้ำลาย (Polytene chromosomes) และเพศผู้มีหวีเพศ (Sex comb) ที่ข้อเท้าคู่หน้า',
+                ranks: [
+                    { rank: '1. Domain', taxon: 'Eukarya', synapomorphy: 'เซลล์ยูแคริโอต มีเยื่อหุ้มนิวเคลียสและออร์แกเนลล์ที่มีเยื่อหุ้ม' },
+                    { rank: '2. Kingdom', taxon: 'Animalia', synapomorphy: 'สัตว์หลายเซลล์ ไม่มีผนังเซลล์ เคลื่อนที่ได้และบริโภคอาหาร' },
+                    { rank: '3. Phylum', taxon: 'Arthropoda', synapomorphy: 'มีโครงร่างแข็งภายนอก (Exoskeleton) ทำจากสารไคทิน ลำตัวแบ่งเป็นปล้อง และรยางค์เป็นข้อปล้อง' },
+                    { rank: '4. Class', taxon: 'Insecta', synapomorphy: 'ลำตัวแบ่งเป็น 3 ส่วนชัดเจน (หัว อก ท้อง) มีขาเดิน 3 คู่ (6 ขา) ที่ส่วนอก และหนวด 1 คู่' },
+                    { rank: '5. Order', taxon: 'Diptera', synapomorphy: 'อันดับแมลงวันและยุง มีปีกบินที่ใช้งานได้เพียง 1 คู่ (คู่หน้า) ส่วนปีกคู่หลังลดรูปเป็นอวัยวะทรงตัวเรียกว่า Halteres' },
+                    { rank: '6. Family', taxon: 'Drosophilidae', synapomorphy: 'วงศ์แมลงหวี่ หนวดแบบ Aristate ที่มีขนแขนงแตกออกทั้งด้านบนและล่าง ชอบผลไม้สุกหมักยีสต์' },
+                    { rank: '7. Genus', taxon: 'Drosophila', synapomorphy: 'สกุลแมลงหวี่ มีแถบสีดำพาดขวางที่ปล้องท้องและเส้นปีกมีลักษณะเฉพาะสกุล' },
+                    { rank: '8. Species', taxon: 'Drosophila melanogaster', synapomorphy: 'ปลายท้องของเพศผู้มีสีดำสนิท (เป็นที่มาของชื่อ melanogaster = ท้องสีดำ) และมีหวีเพศที่ขาคู่หน้า' }
+                ]
+            },
+            amanita: {
+                tabName: 'Amanita muscaria',
+                tabSub: 'เห็ดระโงกพิษ (อาณาจักรเห็ดรา)',
+                figNum: 'Figure 8.',
+                badge: 'MYCOLOGICAL FIELD SPECIMEN',
+                img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Amanita_muscaria_3_vliegenzwammen_op_rij.jpg?width=800',
+                wiki: 'Amanita_muscaria',
+                caption: 'ดอกเห็ดระยะเจริญเต็มที่ของ Amanita muscaria (L.) Lam. แสดงหมวกเห็ดสีแดงสดปกคลุมด้วยเกล็ดสีขาว (Universal veil remnants) วงแหวนที่ก้านดอก และกระเปาะโคนก้าน',
+                credit: 'ที่มาภาพ: Onderwijsgek / Wikimedia Commons (CC BY-SA 3.0)',
+                authority: 'Amanita muscaria (L.) Lam., 1783',
+                code: 'ICN (International Code of Nomenclature for algae, fungi, and plants)',
+                autapomorphy: 'หมวกเห็ดสีแดงสดมีเกล็ดสีขาวกระจาย สร้างสารออกฤทธิ์ต่อระบบประสาท Ibotenic acid และ Muscimol และอยู่ร่วมแบบเอ็กโทไมคอร์ไรซากับรากสนและเบิร์ช',
+                ranks: [
+                    { rank: '1. Domain', taxon: 'Eukarya', synapomorphy: 'เซลล์ยูแคริโอต มีเยื่อหุ้มนิวเคลียสและไมโทคอนเดรีย' },
+                    { rank: '2. Kingdom', taxon: 'Fungi', synapomorphy: 'ผนังเซลล์เป็นสารไคทิน (Chitin) สะสมอาหารในรูปไกลโคเจน สร้างเอนไซม์ย่อยภายนอกแล้วดูดซึม (Absorptive heterotroph)' },
+                    { rank: '3. Phylum', taxon: 'Basidiomycota', synapomorphy: 'สร้างสปอร์แบบอาศัยเพศ (Basidiospores) ภายนอกโครงสร้างรูปกระบองที่เรียกว่า เบซิเดียม (Basidium)' },
+                    { rank: '4. Class', taxon: 'Agaricomycetes', synapomorphy: 'สร้างดอกเห็ดขนาดใหญ่ที่มองเห็นได้ด้วยตาเปล่า (Macrofungi) และมีผนังกั้นเซลล์แบบ Dolipore septum' },
+                    { rank: '5. Order', taxon: 'Agaricales', synapomorphy: 'อันดับเห็ดครีบ (Gilled mushrooms) มีครีบใต้หมวกเห็ด (Lamellae) สำหรับสร้างสปอร์' },
+                    { rank: '6. Family', taxon: 'Amanitaceae', synapomorphy: 'วงศ์เห็ดระโงก ดอกเห็ดอ่อนมีเยื่อหุ้มทั้งหมด (Universal veil) เมื่อบานเหลือเป็นกระเปาะโคนก้าน (Volva) และเกล็ดบนหมวก' },
+                    { rank: '7. Genus', taxon: 'Amanita', synapomorphy: 'ครีบเห็ดไม่ติดก้าน (Free gills) สปอร์สีขาว และมีวงแหวน (Annulus) ร่วมกับกระเปาะโคนก้าน' },
+                    { rank: '8. Species', taxon: 'Amanita muscaria', synapomorphy: 'หมวกเห็ดสีแดงส้มสดมีเกล็ดสีขาวคล้ายปิรามิด ก้านดอกและวงแหวนสีขาว' }
+                ]
+            },
+            ecoli: {
+                tabName: 'Escherichia coli',
+                tabSub: 'แบคทีเรียอีโคไล (Domain Bacteria)',
+                figNum: 'Figure 9.',
+                badge: 'SCANNING ELECTRON MICROGRAPH (SEM)',
+                img: 'https://commons.wikimedia.org/wiki/Special:FilePath/EscherichiaColi_NIAID.jpg?width=800',
+                wiki: 'Escherichia_coli',
+                caption: 'ภาพถ่ายจากกล้องจุลทรรศน์อิเล็กตรอนแบบส่องกราด (SEM) ของแบคทีเรีย Escherichia coli (Migula, 1895) Castellani & Chalmers, 1919 แสดงเซลล์รูปแท่งขนาดประมาณ 2.0 × 0.5 ไมโครเมตร',
+                credit: 'ที่มาภาพ: Eric Erbe & Christopher Pooley / USDA ARS (Public Domain)',
+                authority: 'Escherichia coli (Migula, 1895) Castellani & Chalmers, 1919',
+                code: 'ICNP (International Code of Nomenclature of Prokaryotes)',
+                autapomorphy: 'แบคทีเรียแกรมลบรูปแท่งในลำไส้สัตว์เลือดอุ่น สามารถหมักน้ำตาลแลคโตสได้ทั้งกรดและแก๊สที่ 37°C สร้างอินโดลจากทริปโตเฟน (Indole-positive) และย้อมติดสีแดงของซาฟรานิน',
+                ranks: [
+                    { rank: '1. Domain', taxon: 'Bacteria', synapomorphy: 'เซลล์โพรแคริโอตไม่มีเยื่อหุ้มนิวเคลียส ผนังเซลล์มี Peptidoglycan ไรโบโซม 70S และเยื่อหุ้มเซลล์พันธะเอสเทอร์' },
+                    { rank: '2. Kingdom', taxon: 'Pseudomonadati / Eubacteria', synapomorphy: 'แบคทีเรียแท้จริงที่มีระบบเมแทบอลิซึมและการจำลองดีเอ็นเอแบบวงแหวน' },
+                    { rank: '3. Phylum', taxon: 'Pseudomonadota', synapomorphy: 'แบคทีเรียแกรมลบ (เดิมชื่อ Proteobacteria) มีเยื่อหุ้มชั้นนอกประกอบด้วย Lipopolysaccharide (LPS)' },
+                    { rank: '4. Class', taxon: 'Gammaproteobacteria', synapomorphy: 'จำแนกจากลำดับเบส 16S rRNA ประกอบด้วยแบคทีเรียแกรมลบกลุ่มสำคัญทางการแพทย์และนิเวศวิทยา' },
+                    { rank: '5. Order', taxon: 'Enterobacterales', synapomorphy: 'แบคทีเรียรูปแท่งไม่สร้างสปอร์ เจริญได้ทั้งแบบใช้ออกซิเจนและไม่ใช้ออกซิเจน (Facultative anaerobes)' },
+                    { rank: '6. Family', taxon: 'Enterobacteriaceae', synapomorphy: 'หมักน้ำตาลกลูโคสได้ รีดิวซ์ไนเตรตเป็นไนไตรต์ และให้ผลลบต่อการทดสอบเอนไซม์ Oxidase' },
+                    { rank: '7. Genus', taxon: 'Escherichia', synapomorphy: 'เคลื่อนที่ได้ด้วยแฟลเจลลารอบตัว (Peritrichous flagella) ให้ผลบวกต่อ Methyl red และผลลบต่อ Voges-Proskauer (IMViC: ++--)' },
+                    { rank: '8. Species', taxon: 'Escherichia coli', synapomorphy: 'มีเอนไซม์ Beta-galactosidase ย่อยแลคโตสได้รวดเร็ว และมีลำดับจีโนมเฉพาะของสปีชีส์ (ขนาด ~4.6 Mb)' }
+                ]
+            }
+        };
+
+        let currentLabKey = 'tiger';
+
+        function selectLabSpecimen(key) {
+            currentLabKey = key;
+            const spec = labSpecimens[key];
+            if (!spec) return;
+
+            // Render Selector Tabs
+            const tabsEl = document.getElementById('specimen-selector-tabs');
+            tabsEl.innerHTML = Object.entries(labSpecimens).map(([k, val]) => `
+                <button onclick="selectLabSpecimen('${k}')" class="p-3 rounded-lg border text-left transition ${k === key ? 'bg-oxford-900 text-white border-oxford-900 shadow-sm' : 'bg-card border-rule text-slate-800 hover:bg-oxford-50'}">
+                    <div class="latin-binomial font-bold text-xs sm:text-sm truncate">${val.tabName}</div>
+                    <div class="text-[11px] ${k === key ? 'text-slate-300' : 'text-slate-500'} truncate mt-0.5">${val.tabSub}</div>
+                </button>
+            `).join('');
+
+            // Update Left Figure & Metadata
+            const imgEl = document.getElementById('lab-specimen-img');
+            imgEl.src = spec.img;
+            imgEl.alt = spec.caption;
+            imgEl.setAttribute('data-wiki', spec.wiki);
+            document.getElementById('lab-specimen-type-badge').textContent = spec.badge;
+            document.getElementById('lab-fig-num').textContent = spec.figNum;
+            document.getElementById('lab-fig-caption').textContent = ' ' + spec.caption;
+            document.getElementById('lab-fig-credit').textContent = spec.credit;
+            document.getElementById('lab-authority').textContent = spec.authority;
+            document.getElementById('lab-code').textContent = spec.code;
+            document.getElementById('lab-autapomorphy').textContent = spec.autapomorphy;
+
+            // Update Right 8-Rank Cascade
+            const cascadeEl = document.getElementById('lab-cascade-container');
+            cascadeEl.innerHTML = spec.ranks.map((r, idx) => {
+                const isBinomial = idx >= 6;
+                const rowStyle = idx === 7
+                    ? 'bg-crimson-50 border-crimson-600 border-l-4'
+                    : idx === 5
+                    ? 'bg-botanical-50 border-botanical-700 border-l-4'
+                    : 'bg-paper border-rule';
+                return `
+                    <div class="p-3.5 rounded-lg border ${rowStyle} grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                        <div class="sm:col-span-4">
+                            <span class="font-mono text-[11px] font-semibold text-slate-500 block">${r.rank}</span>
+                            <span class="text-sm sm:text-base ${isBinomial ? 'latin-binomial font-bold text-crimson-800' : 'font-serif font-bold text-oxford-950'}">${r.taxon}</span>
+                        </div>
+                        <div class="sm:col-span-8 text-xs text-slate-700 leading-relaxed sm:border-l sm:border-rule sm:pl-3">
+                            <strong class="text-oxford-900">Synapomorphy / เกณฑ์วินิจฉัย:</strong> ${r.synapomorphy}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openCurrentSpecimenModal() {
+            const spec = labSpecimens[currentLabKey];
+            if (!spec) return;
+            document.getElementById('modal-fig-title').textContent = `${spec.figNum} ${spec.authority}`;
+            document.getElementById('modal-fig-img').src = spec.img;
+            document.getElementById('modal-fig-caption').textContent = spec.caption;
+            document.getElementById('modal-fig-credit').textContent = spec.credit;
+            document.getElementById('figure-modal').classList.remove('hidden');
+        }
+
+        // -----------------------------------------------------------------
+        // 5. Real Specimen Gallery Across Clades & Kingdoms (Section 6)
+        // -----------------------------------------------------------------
+        const galleryItems = [
+            {
+                domain: 'Bacteria',
+                kingdom: 'Eubacteria',
+                phylum: 'Pseudomonadota',
+                name: 'Escherichia coli',
+                authority: '(Migula, 1895)',
+                img: 'https://commons.wikimedia.org/wiki/Special:FilePath/EscherichiaColi_NIAID.jpg?width=640',
+                cellWall: 'Peptidoglycan บาง + Outer membrane (Gram-negative)',
+                nutrition: 'Chemoheterotroph (Facultative anaerobe)',
+                note: 'สิ่งมีชีวิตต้นแบบด้านพันธุศาสตร์ระดับโมเลกุลและชีววิทยาสังเคราะห์'
+            },
+            {
+                domain: 'Archaea',
+                kingdom: 'Archaebacteria',
+                phylum: 'Euryarchaeota',
+                name: 'Halobacterium salinarum',
+                authority: '(Harrison & Kennedy, 1922)',
+                img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Halobacteria.jpg?width=640',
+                cellWall: 'ชั้นโปรตีนไกลโคโปรตีน (S-layer) ไม่มี Peptidoglycan',
+                nutrition: 'Photoheterotroph (ใช้ Bacteriorhodopsin)',
+                note: 'อาร์เคียทนเค็มจัด เจริญในความเข้มข้นเกลือ NaCl สูงถึง 25–30%'
+            },
+            {
+                domain: 'Eukarya',
+                kingdom: 'Protista (Amorphea)',
+                phylum: 'Amoebozoa',
+                name: 'Amoeba proteus',
+                authority: '(Pallas, 1766)',
+                img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Amoeba_proteus_with_many_pseudopodia.jpg?width=640',
+                cellWall: 'ไม่มีผนังเซลล์ (หุ้มด้วยเยื่อหุ้มเซลล์ยืดหยุ่น)',
+                nutrition: 'Phagotrophic heterotroph (สร้างเท้าเทียม Pseudopodia)',
+                note: 'ยูแคริโอตเซลล์เดียวขนาดใหญ่ เคลื่อนที่และจับกินอาหารด้วยการไหลของไซโทพลาสซึม'
+            },
+            {
+                domain: 'Eukarya',
+                kingdom: 'Fungi',
+                phylum: 'Basidiomycota',
+                name: 'Amanita muscaria',
+                authority: '(L.) Lam., 1783',
+                img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Amanita_muscaria_3_vliegenzwammen_op_rij.jpg?width=640',
+                cellWall: 'Chitin และ Beta-glucans',
+                nutrition: 'Absorptive heterotroph (Ectomycorrhizal)',
+                note: 'เห็ดมีพิษในวงศ์ Amanitaceae สร้างเบซิดิโอสปอร์บนครีบใต้หมวกเห็ด'
+            },
+            {
+                domain: 'Eukarya',
+                kingdom: 'Plantae',
+                phylum: 'Magnoliophyta',
+                name: 'Quercus robur',
+                authority: 'L., 1753',
+                img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Quercus_robur_JPG1a.jpg?width=640',
+                cellWall: 'Cellulose, Hemicellulose และ Lignin',
+                nutrition: 'Photoautotroph (คลอโรฟิลล์ a และ b)',
+                note: 'ต้นโอ๊กยุโรป พืชใบเลี้ยงคู่ในวงศ์ Fagaceae สร้างผลแบบ Acorn ที่มีถ้วยรองผล'
+            },
+            {
+                domain: 'Eukarya',
+                kingdom: 'Animalia',
+                phylum: 'Arthropoda',
+                name: 'Apis mellifera',
+                authority: 'Linnaeus, 1758',
+                img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Apis_mellifera_Western_honey_bee.jpg?width=640',
+                cellWall: 'ไม่มีผนังเซลล์ (มีโครงร่างแข็งภายนอก Chitinous cuticle)',
+                nutrition: 'Ingestive heterotroph (กินน้ำหวานและเกสรดอกไม้)',
+                note: 'ผึ้งพันธุ์ตะวันตก แมลงสังคมในอันดับ Hymenoptera มีบทบาทสำคัญในการถ่ายเรณู'
+            }
+        ];
+
+        function filterGallery(domainFilter) {
+            // Update filter button styles
+            document.querySelectorAll('.gal-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === domainFilter) {
+                    btn.className = 'gal-filter-btn px-3 py-1.5 rounded bg-oxford-900 text-white font-semibold';
+                } else {
+                    btn.className = 'gal-filter-btn px-3 py-1.5 rounded bg-card border border-rule text-slate-700 hover:bg-oxford-50';
+                }
+            });
+
+            const filtered = domainFilter === 'all'
+                ? galleryItems
+                : galleryItems.filter(item => item.domain === domainFilter);
+
+            const container = document.getElementById('real-specimen-gallery');
+            container.innerHTML = filtered.map((item, idx) => `
+                <article class="specimen-card bg-card border border-rule rounded-lg overflow-hidden shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="relative overflow-hidden bg-slate-900 aspect-[4/3] border-b border-rule">
+                            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover specimen-img" loading="lazy">
+                            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-oxford-950/85 text-white font-mono text-[10px]">
+                                Domain ${item.domain}
+                            </span>
+                        </div>
+                        <div class="p-4 space-y-2">
+                            <div>
+                                <div class="font-mono text-[11px] text-crimson-700 font-semibold">${item.kingdom} • ${item.phylum}</div>
+                                <h3 class="font-serif text-lg font-bold text-oxford-950">
+                                    <span class="italic">${item.name}</span> <span class="text-xs font-normal text-slate-600">${item.authority}</span>
+                                </h3>
+                            </div>
+                            <div class="text-xs text-slate-700 space-y-1 pt-1 border-t border-rule">
+                                <p><strong>ผนังเซลล์:</strong> ${item.cellWall}</p>
+                                <p><strong>โภชนาการ:</strong> ${item.nutrition}</p>
+                                <p class="text-slate-600 pt-1">${item.note}</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // -----------------------------------------------------------------
+        // 6. Interactive Dichotomous Key (Section 7)
+        // -----------------------------------------------------------------
+        const dichotomousNodes = {
+            start: {
+                step: 'COUPLET 1',
+                crumb: 'ขั้นที่ 1: โครงสร้างเซลล์ระดับโดเมน',
+                question: 'ตรวจสอบเซลล์สิ่งมีชีวิตนิรนามภายใต้กล้องจุลทรรศน์อิเล็กตรอนและวิเคราะห์ชีวเคมี:',
+                options: [
+                    { label: '1a. เซลล์ไม่มีเยื่อหุ้มนิวเคลียสและออร์แกเนลล์ที่มีเยื่อหุ้ม (Prokaryotic cell; ไรโบโซม 70S)', next: 'prokaryote' },
+                    { label: '1b. เซลล์มีเยื่อหุ้มนิวเคลียส 2 ชั้นแท้จริงและมีไมโทคอนเดรีย (Eukaryotic cell; ไรโบโซม 80S)', next: 'eukaryote' }
+                ]
+            },
+            prokaryote: {
+                step: 'COUPLET 2',
+                crumb: '1a (Prokaryote) → ขั้นที่ 2: ชีวเคมีของผนังเซลล์และเยื่อหุ้มเซลล์',
+                question: 'วิเคราะห์องค์ประกอบทางเคมีของผนังเซลล์และพันธะลิพิดในเยื่อหุ้มเซลล์:',
+                options: [
+                    { label: '2a. ผนังเซลล์มีสาร Peptidoglycan เยื่อหุ้มเซลล์เป็นกรดไขมันพันธะ Ester', result: { taxon: 'Domain Bacteria (Kingdom Eubacteria)', example: 'เช่น Escherichia coli, Bacillus subtilis, Cyanobacteria', desc: 'จัดอยู่ใน Domain Bacteria แบคทีเรียแท้จริงที่พบได้ทั่วไปในสิ่งแวดล้อมและสิ่งมีชีวิต' } },
+                    { label: '2b. ไม่มี Peptidoglycan เยื่อหุ้มเซลล์เป็นสาย Isoprenoids พันธะ Ether ทนสภาวะสุดขั้ว', result: { taxon: 'Domain Archaea (Kingdom Archaebacteria)', example: 'เช่น Halobacterium salinarum, Sulfolobus acidocaldarius', desc: 'จัดอยู่ใน Domain Archaea จุลินทรีย์โบราณที่มีวิวัฒนาการใกล้ชิดกับยูแคริโอตมากกว่าแบคทีเรีย' } }
+                ]
+            },
+            eukaryote: {
+                step: 'COUPLET 3',
+                crumb: '1b (Eukaryote) → ขั้นที่ 3: การจัดเรียงตัวของเซลล์และผนังเซลล์',
+                question: 'ตรวจสอบการจัดระเบียบของเซลล์และการมีอยู่ของผนังเซลล์:',
+                options: [
+                    { label: '3a. สิ่งมีชีวิตเซลล์เดียว หรือหลายเซลล์ที่ยังไม่พัฒนาเป็นเนื้อเยื่อเฉพาะทางที่แท้จริง', result: { taxon: 'Domain Eukarya — กลุ่ม Protista (Supergroups SAR / Excavata / Amoebozoa)', example: 'เช่น Amoeba proteus, Paramecium caudatum, Euglena gracilis', desc: 'จัดอยู่ในกลุ่มยูแคริโอตระดับฐาน (Protists) ซึ่งปัจจุบันจำแนกตามสายวิวัฒนาการออกเป็นหลาย Supergroups' } },
+                    { label: '3b. สิ่งมีชีวิตหลายเซลล์ที่พัฒนาเป็นเนื้อเยื่อหรือเส้นใยไฮฟาเฉพาะทางชัดเจน', next: 'multicellular' }
+                ]
+            },
+            multicellular: {
+                step: 'COUPLET 4',
+                crumb: '1b → 3b (Multicellular Eukaryote) → ขั้นที่ 4: ผนังเซลล์และโภชนาการ',
+                question: 'ตรวจสอบสารประกอบหลักในผนังเซลล์และวิธีการได้รับพลังงาน:',
+                options: [
+                    { label: '4a. มีผนังเซลล์ทำจากสาร Cellulose สังเคราะห์ด้วยแสงได้ด้วยคลอโรฟิลล์ a และ b', result: { taxon: 'Domain Eukarya — Kingdom Plantae', example: 'เช่น Oryza sativa (ข้าวเจ้า), Quercus robur (ต้นโอ๊ก)', desc: 'จัดอยู่ในอาณาจักรพืช (Plantae) ผู้ผลิตหลักในระบบนิเวศบนบก มีวงจรชีวิตแบบสลับ (Alternation of generations)' } },
+                    { label: '4b. มีผนังเซลล์ทำจากสาร Chitin ไม่สังเคราะห์ด้วยแสง ย่อยอาหารภายนอกแล้วดูดซึม', result: { taxon: 'Domain Eukarya — Kingdom Fungi', example: 'เช่น Amanita muscaria (เห็ดระโงกพิษ), Saccharomyces cerevisiae (ยีสต์)', desc: 'จัดอยู่ในอาณาจักรเห็ดรา (Fungi) ดำรงชีวิตแบบ Absorptive heterotroph และสะสมพลังงานในรูปไกลโคเจน' } },
+                    { label: '4c. ไม่มีผนังเซลล์ ยึดเกาะเซลล์ด้วยคอลลาเจน บริโภคอาหารเข้าสู่ร่างกายแล้วย่อย', next: 'animalia' }
+                ]
+            },
+            animalia: {
+                step: 'COUPLET 5',
+                crumb: '1b → 3b → 4c (Kingdom Animalia) → ขั้นที่ 5: โครงสร้างแกนค้ำจุนร่างกาย',
+                question: 'ตรวจสอบโครงสร้างค้ำจุนร่างกายและลักษณะทางกายวิภาคหลัก:',
+                options: [
+                    { label: '5a. มีโครงร่างแข็งภายนอก (Exoskeleton) ทำจากไคทิน และมีรยางค์เป็นข้อปล้อง', result: { taxon: 'Kingdom Animalia — Phylum Arthropoda', example: 'เช่น Apis mellifera (ผึ้งพันธุ์), Drosophila melanogaster (แมลงหวี่)', desc: 'จัดอยู่ในไฟลัมอาร์โทรโพดา สัตว์ขาปล้องที่มีความหลากหลายทางสปีชีส์มากที่สุดในโลก' } },
+                    { label: '5b. มีแกนสันหลัง (Notochord / กระดูกสันหลัง) และไขสันหลังกลวงด้านหลัง', result: { taxon: 'Kingdom Animalia — Phylum Chordata', example: 'เช่น Panthera tigris (เสือโคร่ง), Homo sapiens (มนุษย์)', desc: 'จัดอยู่ในไฟลัมคอร์ดาตา สัตว์มีแกนสันหลังที่มีระบบประสาทส่วนกลางพัฒนาสูง' } }
+                ]
+            }
+        };
+
+        function renderDichotomousStep(nodeKey) {
+            const node = dichotomousNodes[nodeKey];
+            if (!node) return;
+
+            document.getElementById('dk-step-badge').textContent = node.step;
+            document.getElementById('dk-breadcrumb').textContent = node.crumb;
+
+            const workspace = document.getElementById('dk-workspace');
+            workspace.innerHTML = `
+                <p class="font-heading font-bold text-oxford-950 text-base">${node.question}</p>
+                <div class="space-y-2.5">
+                    ${node.options.map((opt, idx) => `
+                        <button onclick="handleDichotomousChoice('${nodeKey}', ${idx})" class="w-full text-left p-4 rounded-lg border border-rule bg-paper hover:bg-oxford-50 hover:border-oxford-700 text-xs sm:text-sm text-slate-800 transition flex items-center justify-between gap-3">
+                            <span>${opt.label}</span>
+                            <span class="font-mono text-xs text-oxford-800 font-bold shrink-0">เลือก →</span>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function handleDichotomousChoice(nodeKey, optIdx) {
+            const choice = dichotomousNodes[nodeKey].options[optIdx];
+            if (choice.next) {
+                renderDichotomousStep(choice.next);
+            } else if (choice.result) {
+                document.getElementById('dk-step-badge').textContent = 'IDENTIFIED TAXON';
+                document.getElementById('dk-workspace').innerHTML = `
+                    <div class="bg-botanical-50 border-2 border-botanical-800 rounded-lg p-6 space-y-3">
+                        <span class="font-mono text-xs font-bold uppercase text-botanical-800">ผลการระบุหมวดหมู่ทางอนุกรมวิธาน (Taxonomic Identification Result)</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-oxford-950">${choice.result.taxon}</h3>
+                        <p class="text-sm text-slate-800 leading-relaxed">${choice.result.desc}</p>
+                        <p class="text-xs font-serif italic text-botanical-900 bg-white p-3 rounded border border-rule">
+                            <strong>ตัวอย่างสิ่งมีชีวิตต้นแบบ:</strong> ${choice.result.example}
+                        </p>
+                        <div class="pt-2">
+                            <button onclick="resetDichotomousKey()" class="px-4 py-2 rounded bg-oxford-900 hover:bg-oxford-800 text-white text-xs font-semibold transition">
+                                ทดลองจำแนกตัวอย่างอื่นอีกครั้ง
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function resetDichotomousKey() {
+            renderDichotomousStep('start');
+        }
+
+        // -----------------------------------------------------------------
+        // 7. University-Level Self-Assessment Quiz (6 Questions)
+        // -----------------------------------------------------------------
+        const universityQuiz = [
+            {
+                q: '1. เหตุใดนักชีววิทยาเชิงวิวัฒนาการสมัยใหม่จึงจัดว่า Class Reptilia แบบดั้งเดิม (ที่รวมเต่า กิ้งก่า งู จระเข้ แต่ไม่รวมนก Aves) เป็นกลุ่ม Paraphyletic?',
+                options: [
+                    'เพราะนกมีบรรพบุรุษร่วมล่าสุดกับจระเข้และไดโนเสาร์เทอโรพอด แต่ถูกตัดออกจากกลุ่ม Reptilia',
+                    'เพราะสัตว์เลื้อยคลานและนกไม่มีบรรพบุรุษร่วมกันเลย (วิวัฒนาการเบนเข้า)',
+                    'เพราะสัตว์เลื้อยคลานทุกชนิดมีโครงสร้างเซลล์แบบโพรแคริโอต',
+                    'เพราะชื่อ Class Reptilia ขัดต่อกฎการตั้งชื่อทวินามของ Carl Linnaeus'
+                ],
+                correct: 0,
+                rationale: 'กลุ่ม Paraphyletic คือกลุ่มที่ประกอบด้วยบรรพบุรุษร่วมล่าสุด (Amniota/Diapsida) แต่ตัดลูกหลานบางสายออกไป (คือ Class Aves) ทำให้ไม่สะท้อนสายวิวัฒนาการทั้งหมด'
+            },
+            {
+                q: '2. ลักษณะทางชีวเคมีข้อใดที่แยก Domain Archaea ออกจาก Domain Bacteria ได้อย่างชัดเจนที่สุด?',
+                options: [
+                    'Archaea มีเยื่อหุ้มนิวเคลียส 2 ชั้น ส่วน Bacteria ไม่มีเยื่อหุ้มนิวเคลียส',
+                    'Archaea ไม่มี Peptidoglycan และเยื่อหุ้มเซลล์เป็นสาย Isoprenoids เชื่อมด้วยพันธะ Ether ส่วน Bacteria มี Peptidoglycan และพันธะ Ester',
+                    'Archaea มีไรโบโซมขนาด 80S ส่วน Bacteria มีไรโบโซมขนาด 70S',
+                    'Archaea ใช้ Formylmethionine เป็นกรดอะมิโนเริ่มต้นในการแปลรหัส ส่วน Bacteria ใช้ Methionine'
+                ],
+                correct: 1,
+                rationale: 'Archaea ไม่มี Peptidoglycan ในผนังเซลล์และมีเยื่อหุ้มเซลล์เป็นลิพิดสายแตกกิ่งเชื่อมด้วยพันธะอีเทอร์ (Ether linkages) ซึ่งทนทานต่อความร้อนและความเป็นกรดสูง'
+            },
+            {
+                q: '3. ในชื่อวิทยาศาสตร์ของเสือโคร่ง Panthera tigris (Linnaeus, 1758) เหตุใดชื่อผู้ตั้งชื่อและปี ค.ศ. จึงต้องอยู่ในวงเล็บ?',
+                options: [
+                    'เพราะ Linnaeus เป็นผู้ค้นพบซากดึกดำบรรพ์ของเสือโคร่งเป็นคนแรก',
+                    'เพราะเป็นชื่อสปีชีส์ที่ยังไม่ได้รับการรับรองจากประมวลกฎ ICZN',
+                    'เพราะเดิม Linnaeus ตั้งชื่อวิทยาศาสตร์เสือโคร่งไว้ในสกุลอื่น (Felis tigris) ก่อนจะถูกย้ายมาอยู่ในสกุล Panthera ในภายหลัง',
+                    'เพราะเป็นการบ่งชี้ว่าเสือโคร่งเป็นสัตว์ใกล้สูญพันธุ์ตามบัญชีแดง IUCN'
+                ],
+                correct: 2,
+                rationale: 'ตามกฎ ICZN Article 51.3 เมื่อสปีชีส์ใดถูกย้ายออกจากสกุลเดิมที่ผู้ตั้งชื่อแรกกำหนดไว้ (Felis tigris) ไปยังสกุลใหม่ (Panthera tigris) ต้องใส่ชื่อผู้ตั้งชื่อเดิมและปีไว้ในวงเล็บ'
+            },
+            {
+                q: '4. ข้อใดจับคู่คำลงท้ายมาตรฐานของระดับ Family (วงศ์) ตามประมวลกฎสากลได้ถูกต้อง?',
+                options: [
+                    'สัตว์ (ICZN): -aceae | พืช (ICN): -idae',
+                    'สัตว์ (ICZN): -idae | พืช (ICN): -aceae',
+                    'สัตว์ (ICZN): -ales | พืช (ICN): -opsida',
+                    'สัตว์ (ICZN): -oidea | พืช (ICN): -mycota'
+                ],
+                correct: 1,
+                rationale: 'ประมวลกฎ ICZN กำหนดให้ชื่อวงศ์ในสัตว์ลงท้ายด้วย -idae (เช่น Felidae, Hominidae) ส่วนประมวลกฎ ICN กำหนดให้ชื่อวงศ์ในพืชลงท้ายด้วย -aceae (เช่น Poaceae, Fabaceae)'
+            },
+            {
+                q: '5. ข้อจำกัดสำคัญที่สุดของแนวคิดสปีชีส์เชิงชีววิทยา (Biological Species Concept; Mayr, 1942) คือข้อใด?',
+                options: [
+                    'ไม่สามารถใช้วัดความคล้ายคลึงทางสัณฐานวิทยาของสัตว์มีกระดูกสันหลังได้',
+                    'ไม่สามารถนำไปประยุกต์ใช้กับซากดึกดำบรรพ์ (Fossils) และสิ่งมีชีวิตที่สืบพันธุ์แบบไม่อาศัยเพศ เช่น แบคทีเรีย',
+                    'ไม่ยอมรับกลไกการแยกขาดทางการสืบพันธุ์หลังระยะไซโกต',
+                    'ใช้ได้เฉพาะกับพืชดอกใน Phylum Magnoliophyta เท่านั้น'
+                ],
+                correct: 1,
+                rationale: 'เนื่องจาก BSC อาศัยเกณฑ์การผสมพันธุ์กันได้ตามธรรมชาติ (Interbreeding) จึงไม่สามารถทดสอบในซากดึกดำบรรพ์หรือสิ่งมีชีวิตที่สืบพันธุ์แบบไม่อาศัยเพศ (Asexual organisms) ได้'
+            },
+            {
+                q: '6. หากสิ่งมีชีวิต A และสิ่งมีชีวิต B ถูกจัดอยู่ใน "Order (อันดับ)" เดียวกัน ข้อสรุปใดเป็นจริงเสมอตามโครงสร้าง Nested Hierarchy?',
+                options: [
+                    'A และ B ต้องอยู่ใน Family เดียวกันเสมอ',
+                    'A และ B ต้องอยู่ใน Class, Phylum, Kingdom และ Domain เดียวกันเสมอ',
+                    'A และ B ต้องมีชื่อสกุล (Generic name) เหมือนกัน',
+                    'A และ B ต้องสามารถผสมพันธุ์กันและให้ลูกที่ไม่เป็นหมันได้'
+                ],
+                correct: 1,
+                rationale: 'ในโครงสร้างลำดับขั้นซ้อนกัน (Nested Hierarchy) แท็กซอนในระดับ Order เป็นเซตย่อยของ Class, Phylum, Kingdom และ Domain ตามลำดับ ดังนั้นสิ่งมีชีวิตที่อยู่ร่วม Order เดียวกันย่อมอยู่ร่วมลำดับขั้นที่สูงกว่าทั้งหมดโดยอัตโนมัติ'
+            }
+        ];
+
+        const answeredMap = new Map();
+
+        function renderUniversityQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = universityQuiz.map((item, qIdx) => `
+                <div class="border-b border-rule pb-6 last:border-b-0 last:pb-0">
+                    <p class="font-heading font-bold text-oxford-950 text-sm sm:text-base mb-3">${item.q}</p>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="evaluateQuizAnswer(${qIdx}, ${oIdx})" id="uq-${qIdx}-opt-${oIdx}" class="w-full text-left p-3 rounded-lg border border-rule bg-paper hover:bg-oxford-50 text-xs sm:text-sm text-slate-800 transition flex items-start gap-3">
+                                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-card border border-rule text-oxford-950 shrink-0">${String.fromCharCode(65 + oIdx)}</span>
+                                <span>${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="uq-feedback-${qIdx}" class="hidden mt-3 p-3.5 rounded-lg text-xs sm:text-sm leading-relaxed"></div>
+                </div>
+            `).join('');
+        }
+
+        function evaluateQuizAnswer(qIdx, selectedIdx) {
+            const item = universityQuiz[qIdx];
+            const isCorrect = selectedIdx === item.correct;
+            answeredMap.set(qIdx, isCorrect);
+
+            // Update score counter
+            let score = 0;
+            answeredMap.forEach(val => { if (val) score++; });
+            document.getElementById('quiz-score-display').textContent = `${score} / ${universityQuiz.length}`;
+
+            // Reset button styles
+            item.options.forEach((_, idx) => {
+                const btn = document.getElementById(`uq-${qIdx}-opt-${idx}`);
+                btn.classList.remove('border-botanical-800', 'bg-botanical-50', 'border-crimson-700', 'bg-crimson-50', 'font-semibold');
+            });
+
+            const selectedBtn = document.getElementById(`uq-${qIdx}-opt-${selectedIdx}`);
+            const correctBtn = document.getElementById(`uq-${qIdx}-opt-${item.correct}`);
+            const fbEl = document.getElementById(`uq-feedback-${qIdx}`);
+
+            fbEl.classList.remove('hidden', 'bg-botanical-50', 'border-botanical-700', 'text-botanical-950', 'bg-crimson-50', 'border-crimson-700', 'text-crimson-950');
+
+            if (isCorrect) {
+                selectedBtn.classList.add('border-botanical-800', 'bg-botanical-50', 'font-semibold');
+                fbEl.classList.add('bg-botanical-50', 'border', 'border-botanical-700', 'text-botanical-950');
+                fbEl.innerHTML = `<strong>✓ ถูกต้อง:</strong> ${item.rationale}`;
+            } else {
+                selectedBtn.classList.add('border-crimson-700', 'bg-crimson-50');
+                correctBtn.classList.add('border-botanical-800', 'bg-botanical-50', 'font-semibold');
+                fbEl.classList.add('bg-crimson-50', 'border', 'border-crimson-700', 'text-crimson-950');
+                fbEl.innerHTML = `<strong>✗ ไม่ถูกต้อง (เฉลยคือข้อ ${String.fromCharCode(65 + item.correct)}):</strong> ${item.rationale}`;
+            }
+        }
+
+        // -----------------------------------------------------------------
+        // 8. APA Citation Copy Helper
+        // -----------------------------------------------------------------
+        function copyCitation() {
+            const text = document.getElementById('citation-text').innerText.trim();
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                const btn = document.getElementById('copy-cite-btn');
+                btn.textContent = '✓ คัดลอกแล้ว';
+                btn.classList.replace('bg-oxford-900', 'bg-botanical-800');
+                setTimeout(() => {
+                    btn.textContent = 'คัดลอกบรรณานุกรม';
+                    btn.classList.replace('bg-botanical-800', 'bg-oxford-900');
+                }, 2000);
+            } catch (err) {
+                console.error(err);
+            }
+            document.body.removeChild(ta);
+        }
+
+        // -----------------------------------------------------------------
+        // Initialize All Academic Modules on Load
+        // -----------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            selectEightRank(0);
+            selectLabSpecimen('tiger');
+            filterGallery('all');
+            renderDichotomousStep('start');
+            renderUniversityQuiz();
+            resolveWikiThumbnails();
+        });
+    </script>
+</body>
+</html>
